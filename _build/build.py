@@ -11,6 +11,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 # JJKM_OUT=artifact builds a copy with explicit index.html links for hosts that do not resolve folder URLs
 ARTIFACT = os.environ.get("JJKM_OUT") == "artifact"
 OUT = os.path.join(ROOT, "_build", "artifact") if ARTIFACT else ROOT
+# Path the site is served from. Only the 404 page needs it (it is shown at any URL depth).
+# GitHub Pages project site: "/jjkmventures-website/". Change to "/" once www.jjkmventures.com points here.
+SITE_PATH = "/jjkmventures-website/"
 CREDITS = json.load(open(os.path.join(ROOT, "assets", "img", "credits.json"), encoding="utf8"))
 CREDIT_BY = {c["file"]: c for c in CREDITS}
 VERSION = str(int(time.time()))
@@ -688,9 +691,9 @@ def page_404():
   <p class="code" aria-hidden="true">404</p>
   <h1 class="h-2xl" style="margin-top:1.5rem;color:var(--navy-900)">Page not found</h1>
   <p class="lede" style="margin-top:1rem">The page may have moved when the website was updated.</p>
-  <p style="margin-top:2rem;display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center"><a class="btn btn--primary" href="/">Go to the home page</a><a class="link" href="/services/">Services</a><a class="link" href="/contact-call-us-now/">Contact us</a></p>
+  <p style="margin-top:2rem;display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center"><a class="btn btn--primary" href="./">Go to the home page</a><a class="link" href="services/">Services</a><a class="link" href="contact-call-us-now/">Contact us</a></p>
 </div></section>""" + footer(p)
-    out = re.sub(r'(href|src)="(?!/|https?:|mailto:|tel:|#|data:)(\.\/)?', r'\1="/', out).replace('href="/"', 'href="/"')
+    out = re.sub(r'(href|src)="(?!/|https?:|mailto:|tel:|#|data:)(\.\/)?', rf'\1="{SITE_PATH}', out)
     return write("404", out)
 
 def sitemap(paths):

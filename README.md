@@ -29,7 +29,11 @@ python _build/build.py
 
 Upload everything in this folder **except** `_build/`, `_source/`, `README.md` and `preview.bat`. The pages keep the original site's URLs, and `sitemap.xml`, `robots.txt` and `404.html` are included.
 
+The site is also published with GitHub Pages from the `main` branch: https://kmlal007.github.io/jjkmventures-website/ . Every push to `main` updates it within a minute or two.
+
 ## Before launch
+
+- **Domain:** to serve the site at www.jjkmventures.com, set `SITE_PATH = "/"` in `_build/build.py` and rebuild (the 404 page uses it), add the custom domain under the repository's Settings → Pages, and point the domain's DNS at GitHub Pages as GitHub's instructions describe. That replaces the current live site.
 
 - **Contact form:** it currently opens the visitor's email app with the enquiry filled in. To receive submissions directly, create a form endpoint (for example Formspree) and add `data-endpoint="https://..."` to the `<form>` tag in `page_contact()` in `_build/build.py`.
 - **Photos:** stock photos from Wikimedia Commons, used under the licences on the Photo credits page. Keep that page while these photos are used. Replace them with your own photos in `assets/img/photo/` (same file names) whenever possible.
