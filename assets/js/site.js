@@ -205,3 +205,157 @@
 
   var y = document.querySelector("[data-year]"); if (y) y.textContent = new Date().getFullYear();
 })();
+
+/* ---------- TMS solution page: module tabs + interactive demo ---------- */
+(function () {
+  "use strict";
+  var root = document.querySelector("[data-mods]");
+  if (!root) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+  var panels = Array.prototype.slice.call(root.querySelectorAll('[role="tabpanel"]'));
+  root.classList.add("js-tabs");
+  var current = "orders";
+  function select(id, focus) {
+    current = id;
+    tabs.forEach(function (t) {
+      var on = t.id === "tab-" + id;
+      t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    panels.forEach(function (p) { p.hidden = p.id !== "mod-" + id; });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { select(t.id.slice(4)); });
+    t.addEventListener("keydown", function (e) {
+      var k = e.key, n = null;
+      if (k === "ArrowDown" || k === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+      if (k === "ArrowUp" || k === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (k === "Home") n = tabs[0]; if (k === "End") n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); select(n.id.slice(4), true); }
+    });
+  });
+  document.querySelectorAll("[data-goto]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault(); select(a.getAttribute("data-goto"));
+      document.getElementById("demo").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+  });
+  select("orders");
+
+  var visible = true;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.05 }).observe(root);
+  }
+  var live = function (id) { return !reduce && visible && !document.hidden && current === id; };
+
+  /* order intake: new orders arrive from different channels */
+  var table = root.querySelector("[data-order-table] tbody");
+  var todayEl = root.querySelector("[data-orders-today]");
+  var feed = [
+    ["Portal", "Paper mill, Titagarh", "Haldia → Titagarh", "Liquid oxygen, 14 t", "Tomorrow 08:00–10:00"],
+    ["API", "Auto components unit, Jamshedpur", "Kharagpur → Jamshedpur", "Argon, 6 t", "Tomorrow 11:00–13:00"],
+    ["Email", "Nursing home, Howrah", "Kalyani → Howrah", "Medical oxygen, 24 cyl.", "Today 18:00–19:00"],
+    ["Upload", "Pharma plant, Kalyani", "Haldia → Kalyani", "Liquid nitrogen, 10 t", "Tomorrow 15:00–18:00"]
+  ];
+  var seq = 24818, fi = 0, today = 128;
+  if (table) setInterval(function () {
+    if (!live("orders")) return;
+    var f = feed[fi++ % feed.length];
+    var tr = document.createElement("tr"); tr.className = "new";
+    tr.innerHTML = '<td><span class="ch ch-' + f[0].toLowerCase() + '"></span></td><td class="mono"></td><td><small></small></td><td><small></small></td><td><span class="st s-ok">Validated</span></td>';
+    tr.cells[0].firstChild.textContent = f[0];
+    tr.cells[1].textContent = "SO-" + (seq++);
+    tr.cells[2].insertBefore(document.createTextNode(f[1]), tr.cells[2].firstChild); tr.cells[2].lastChild.textContent = f[2];
+    tr.cells[3].insertBefore(document.createTextNode(f[3]), tr.cells[3].firstChild); tr.cells[3].lastChild.textContent = f[4];
+    table.insertBefore(tr, table.firstChild);
+    if (table.rows.length > 6) table.deleteRow(table.rows.length - 1);
+    if (todayEl) todayEl.textContent = String(++today);
+  }, 3200);
+
+  /* planning: auto-plan places unplanned orders on the Gantt */
+  var planBtn = root.querySelector("[data-autoplan]");
+  if (planBtn) planBtn.addEventListener("click", function () {
+    planBtn.disabled = true; planBtn.textContent = "Planning…";
+    var chips = root.querySelectorAll("[data-plan-chips] .chip-o");
+    chips.forEach(function (c, i) { setTimeout(function () { c.classList.add("go"); }, i * 180); });
+    var tracks = root.querySelectorAll("[data-track]");
+    var adds = [[3, 6, 11, "T-908 Haldia → Asansol, argon 12 t"], [3, 13, 17, "T-909 Haldia → Kharagpur, LOX 16 t"], [2, 15, 19, "T-910 Haldia → Kalyani, LIN 9 t"]];
+    setTimeout(function () {
+      adds.forEach(function (a, i) {
+        setTimeout(function () {
+          var s = document.createElement("span"); s.className = "bar bar-n grow"; s.textContent = a[3];
+          s.style.setProperty("--s", ((a[1] - 6) / 16 * 100).toFixed(2) + "%"); s.style.setProperty("--w", ((a[2] - a[1]) / 16 * 100).toFixed(2) + "%");
+          tracks[a[0]].appendChild(s);
+        }, i * 260);
+      });
+      var utils = root.querySelectorAll(".g-util"); var vals = [86, 74, 83, 79];
+      utils.forEach(function (u, i) { u.querySelector("i").style.setProperty("--u", vals[i] + "%"); u.querySelector("span").textContent = vals[i] + "%"; });
+      root.querySelector("[data-unplanned]").textContent = "0";
+      root.querySelector("[data-fleet-util]").textContent = "81%";
+      root.querySelector("[data-plan-km]").textContent = "1,640 km";
+      planBtn.textContent = "Plan ready";
+    }, 700);
+  });
+
+  /* tracking: highlight the selected trip on the map */
+  var trips = root.querySelectorAll("[data-trip]");
+  function focusTrip(r) {
+    trips.forEach(function (t) { t.classList.toggle("on", t.getAttribute("data-trip") === r); });
+    root.querySelectorAll("[data-route]").forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-route") === r); });
+    root.querySelectorAll("[data-truck]").forEach(function (g) { g.classList.toggle("on", g.getAttribute("data-truck") === r); });
+  }
+  trips.forEach(function (t) { t.addEventListener("click", function () { focusTrip(t.getAttribute("data-trip")); }); });
+  if (trips.length) focusTrip("r1");
+  if (reduce) root.querySelectorAll(".map animateMotion").forEach(function (a) { a.remove(); });
+
+  /* control tower: assign exceptions, new ones arrive */
+  var exc = root.querySelector("[data-exc]");
+  function bindAssign(li) {
+    var b = li.querySelector("[data-assign]");
+    b.addEventListener("click", function () { li.classList.add("done"); b.textContent = "Assigned to control desk"; b.disabled = true; });
+  }
+  if (exc) {
+    exc.querySelectorAll(".exc").forEach(bindAssign);
+    var incoming = [["Low", "Unplanned stop, 12 min", "T-912 · Fuel station near Kolaghat", "sev-lo"], ["Medium", "Driver hours near limit", "T-905 · 9 h 20 min driven today", "sev-md"]];
+    var ii = 0;
+    setInterval(function () {
+      if (!live("tower") || ii >= incoming.length) return;
+      var x = incoming[ii++];
+      var li = document.createElement("li"); li.className = "exc new";
+      li.innerHTML = '<span class="sev ' + x[3] + '"></span><div><b></b><small></small></div><small class="ago">Just now</small><button type="button" class="app-btn ghost" data-assign>Assign</button>';
+      li.querySelector(".sev").textContent = x[0]; li.querySelector("b").textContent = x[1]; li.querySelector("div small").textContent = x[2];
+      exc.insertBefore(li, exc.firstChild); bindAssign(li);
+    }, 6000);
+  }
+
+  /* POD: submit signs and confirms delivery */
+  var podBtn = root.querySelector("[data-pod-submit]");
+  if (podBtn) podBtn.addEventListener("click", function () {
+    podBtn.disabled = true;
+    var steps = ["sign", "photo", "exc"];
+    steps.forEach(function (s, i) { setTimeout(function () { root.querySelector('[data-step="' + s + '"]').classList.add("done"); }, i * 450); });
+    setTimeout(function () {
+      podBtn.textContent = "POD submitted"; root.querySelector("[data-pod-done]").hidden = false;
+      var row = root.querySelector("[data-pod-table] tbody tr .st");
+      if (row) { row.textContent = "POD received"; row.className = "st s-ok"; }
+    }, steps.length * 450 + 200);
+  });
+
+  /* billing: raise invoice */
+  var invBtn = root.querySelector("[data-inv-go]");
+  if (invBtn) invBtn.addEventListener("click", function () {
+    invBtn.disabled = true;
+    root.querySelectorAll("[data-line]").forEach(function (r, i) { setTimeout(function () { r.classList.add("in"); }, i * 200); });
+    var tot = root.querySelector("[data-inv-total]"), target = parseInt(tot.getAttribute("data-total"), 10), t0 = null;
+    var step = function (t) {
+      if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 900);
+      tot.textContent = "₹" + Math.round(target * (reduce ? 1 : p)).toLocaleString("en-IN");
+      if (p < 1 && !reduce) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    setTimeout(function () {
+      var st = root.querySelector("[data-inv-status]"); st.textContent = "Sent to customer"; invBtn.textContent = "Invoice raised";
+    }, 1000);
+  });
+})();

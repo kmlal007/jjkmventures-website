@@ -16,7 +16,7 @@ Then open http://127.0.0.1:8766/ in a browser. On Windows you can also double-cl
 ## Edit content
 
 - All page text (services, industries, approach steps, FAQ) is in `_build/content.py`.
-- Page layouts are in `_build/build.py`.
+- Page layouts are in `_build/build.py`. The TMS solution page (`/transport-management-system/`), including its module text and interactive demo screens, is in `_build/tms.py`.
 - Styles are in `assets/css/site.css`; behaviour (menus, slideshow, animations, form) is in `assets/js/site.js`.
 
 After editing, rebuild every page:

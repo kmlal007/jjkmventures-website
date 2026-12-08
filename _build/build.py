@@ -5,6 +5,7 @@ Writes every page into website/ as <slug>/index.html, keeping the original site'
 import html, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
 from content import SITE, SERVICE_GROUPS, SERVICES, INDUSTRIES, APPROACH, FAQ, FAQ_TOPICS
+import tms
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 # JJKM_OUT=artifact builds a copy with explicit index.html links for hosts that do not resolve folder URLs
@@ -53,10 +54,10 @@ ALT = {
     "highway-india": "Truck on National Highway 65 near Hyderabad",
     "kolkata-victoria": "General Post Office and Reserve Bank of India buildings, Kolkata",
     "kolkata-skyline": "New Town skyline, Kolkata",
-    "gas-plant": "Process towers and pipework at an industrial gas plant",
-    "gas-tankers": "Cryogenic gas tanker trucks at a terminal",
+    "gas-plant": "Absorption towers and pipework at a coking plant",
+    "gas-tankers": "LNG tanker trucks at a port terminal",
     "gas-regulators": "Pressure regulators fitted to industrial gas cylinders",
-    "control-room": "Operator monitoring screens in an operations control room",
+    "control-room": "Operator at monitoring screens in a control room",
     "control-room-2": "Control room with a large wall of monitoring screens",
     "warehouse-scan": "Warehouse worker scanning pallets with a handheld scanner",
     "scanner": "Handheld barcode scanner in a warehouse",
@@ -165,6 +166,7 @@ def nav(p, current):
           <button class="nav-link" type="button" aria-expanded="false" aria-controls="mega-ind">Industries {icon('chev', 'chev')}</button>
           <div class="mega mega--narrow" id="mega-ind"><ul>{ind}</ul><div class="mega-foot"><a class="link" href="{p.url('industries-collaboration')}">View all industries</a></div></div>
         </li>
+        <li class="nav-item"><a class="nav-link" href="{p.url('transport-management-system')}"{cur('transport-management-system')}>TMS solution</a></li>
         <li class="nav-item"><a class="nav-link" href="{p.url('')}#approach">Our approach</a></li>
         <li class="nav-item"><a class="nav-link" href="{p.url('faq-supply-chain-management')}"{cur('faq-supply-chain-management')}>FAQ</a></li>
         <li class="nav-cta"><a class="btn btn--primary" href="{p.url('contact-call-us-now')}">Contact us</a></li>
@@ -210,6 +212,7 @@ def footer(p):
       <div><h2>Industries</h2><ul>{ind}</ul></div>
       <div><h2>Company</h2><ul>
         <li><a href="{p.url('about-us-supply-chain-optimization-3pl-services')}">About us</a></li>
+        <li><a href="{p.url('transport-management-system')}">TMS solution</a></li>
         <li><a href="{p.url('')}#approach">Our approach</a></li>
         <li><a href="{p.url('faq-supply-chain-management')}">FAQ</a></li>
         <li><a href="{p.url('contact-call-us-now')}">Contact us</a></li>
@@ -373,6 +376,18 @@ def page_home():
   </div>
 </section>
 
+<section class="section on-navy tms-band" aria-labelledby="tmsb-h">
+  <div class="wrap tms-band-grid">
+    <div data-reveal="left">
+      <span class="kicker">Solution</span>
+      <h2 class="h-2xl" id="tmsb-h">Transport management system</h2>
+      <p class="lede">One system for road transport, from order intake to planning, live tracking, control tower, proof of delivery and billing.</p>
+      <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap"><a class="btn btn--primary" href="{p.url('transport-management-system')}">See the interactive demo</a><a class="btn btn--ghost" href="{p.url('contact-call-us-now')}?service=transport-management-system">Request a demo</a></p>
+    </div>
+    <ol class="tms-chain" data-stagger="90">{''.join(f'<li><span>{i}</span>{tms.ico(m["id"], "fl-ico")}<b>{e(m["name"])}</b></li>' for i, m in enumerate(tms.MODULES, 1))}</ol>
+  </div>
+</section>
+
 <section class="section section--mist" id="approach" aria-labelledby="ap-h">
   <div class="wrap">
     <div class="head" data-reveal>
@@ -419,7 +434,7 @@ def page_service(s):
     out += f"""
 <section class="section">
   <div class="wrap detail">
-    <article class="prose" data-reveal>{render_body(s['body'])}</article>
+    <article class="prose" data-reveal>{render_body(s['body'])}{tms_callout(p) if s['slug'] == 'technology-logistics-optimization' else ''}</article>
     <aside class="aside-card" data-reveal="right" aria-labelledby="cov-h">
       <h2 id="cov-h">{e(s.get('covers_title', 'What this covers'))}</h2>
       <ul class="ticks">{covers}</ul>
@@ -489,6 +504,17 @@ def page_industry(ind):
 """
     out += cta(p) + footer(p)
     return write(ind["slug"], out)
+
+def tms_callout(p):
+    return f'''<div class="callout"><h2>Transport management system</h2><p>See an interactive demo of a transport management system covering order intake, planning, tracking, control tower, proof of delivery and billing.</p><p><a class="btn btn--primary" href="{p.url('transport-management-system')}">View the TMS demo</a></p></div>'''
+
+def page_tms():
+    p = Page("transport-management-system")
+    out = head(p, "Transport Management System (TMS) Solution", "A transport management system covering omni-channel order intake, planning and scheduling, trip and asset tracking, control tower operations, electronic proof of delivery and freight billing.", og_img="control-room") + nav(p, p.slug)
+    out += page_hero(p, [("TMS solution", p.slug)], "Transport management system", "One system for the full cycle of road transport, from the moment an order arrives to the invoice. Orders, plans, trips, exceptions, proof of delivery and billing stay in one place, so everyone works from the same information.", img="control-room", kicker="Solution")
+    out += tms.body(p, icon, p.url("contact-call-us-now") + "?service=transport-management-system", p.url("") + "#approach")
+    out += cta(p) + footer(p)
+    return write(p.slug, out)
 
 # ---------------------------------------------------------------- other pages
 def page_services_index():
@@ -578,7 +604,7 @@ def page_contact():
     p = Page("contact-call-us-now")
     out = head(p, "Contact Us", "Contact JJKM Ventures in Kolkata. Call +91 97487 32676 or email jjkmventures@gmail.com.", og_img="kolkata-skyline") + nav(p, p.slug)
     out += page_hero(p, [("Contact us", p.slug)], "Contact us", "Fill out the form with your details and we will get in touch to understand your specific needs. You can also call or email us directly.", img="kolkata-skyline", kicker="Contact")
-    svc_opts = "".join(f'<option value="{e(s["name"])}" data-slug="{s["slug"]}">{e(s["name"])}</option>' for s in SERVICES)
+    svc_opts = '<option value="Transport management system (TMS)" data-slug="transport-management-system">Transport management system (TMS)</option>' + "".join(f'<option value="{e(s["name"])}" data-slug="{s["slug"]}">{e(s["name"])}</option>' for s in SERVICES)
     ind_opts = "".join(f'<option value="{e(i["name"])}" data-slug="{i["slug"]}">{e(i["name"])}</option>' for i in INDUSTRIES) + "<option>Automotive</option><option>Other</option>"
     out += f"""<section class="section"><div class="wrap contact-grid">
   <div class="office" data-reveal="left">
@@ -677,8 +703,8 @@ if __name__ == "__main__":
              page_legal("privacy-policy", "Privacy policy", "How JJKM Ventures LLP collects, uses and protects personal data."),
              page_legal("terms-and-conditions", "Terms and conditions", "Terms and conditions for using the JJKM Ventures LLP website."),
              *([] if ARTIFACT else [page_404()])]
-    built += [page_service(s) for s in SERVICES] + [page_industry(i) for i in INDUSTRIES]
+    built += [page_service(s) for s in SERVICES] + [page_industry(i) for i in INDUSTRIES] + [page_tms()]
     built.append(page_credits())
     if not ARTIFACT: sitemap([""] + ["about-us-supply-chain-optimization-3pl-services", "services", "industries-collaboration", "faq-supply-chain-management", "contact-call-us-now"]
-            + [s["slug"] for s in SERVICES] + [i["slug"] for i in INDUSTRIES] + ["privacy-policy", "terms-and-conditions", "credits"])
+            + [s["slug"] for s in SERVICES] + [i["slug"] for i in INDUSTRIES] + ["transport-management-system", "privacy-policy", "terms-and-conditions", "credits"])
     print(f"Built {len(built)} pages into {OUT}")
