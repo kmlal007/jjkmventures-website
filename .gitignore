@@ -1,0 +1,11 @@
+# Generated preview build for the claude.ai artifact (rebuild with JJKM_OUT=artifact python _build/build.py)
+_build/artifact/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

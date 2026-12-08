@@ -1,0 +1,37 @@
+# JJKM Ventures website
+
+Static website for JJKM Ventures LLP. Plain HTML, CSS and JavaScript with no frameworks, so it can be hosted anywhere.
+
+## Preview locally
+
+The pages use folder URLs (for example `/services/`), so open them through a local server rather than by double-clicking `index.html`:
+
+```
+cd website
+python _build/serve.py .
+```
+
+Then open http://127.0.0.1:8766/ in a browser. On Windows you can also double-click `preview.bat`.
+
+## Edit content
+
+- All page text (services, industries, approach steps, FAQ) is in `_build/content.py`.
+- Page layouts are in `_build/build.py`.
+- Styles are in `assets/css/site.css`; behaviour (menus, slideshow, animations, form) is in `assets/js/site.js`.
+
+After editing, rebuild every page:
+
+```
+python _build/build.py
+```
+
+## Publish
+
+Upload everything in this folder **except** `_build/`, `_source/`, `README.md` and `preview.bat`. The pages keep the original site's URLs, and `sitemap.xml`, `robots.txt` and `404.html` are included.
+
+## Before launch
+
+- **Contact form:** it currently opens the visitor's email app with the enquiry filled in. To receive submissions directly, create a form endpoint (for example Formspree) and add `data-endpoint="https://..."` to the `<form>` tag in `page_contact()` in `_build/build.py`.
+- **Photos:** stock photos from Wikimedia Commons, used under the licences on the Photo credits page. Keep that page while these photos are used. Replace them with your own photos in `assets/img/photo/` (same file names) whenever possible.
+- **Figures:** market figures marked `TODO(client)` in `content.py` date from 2023–2025 and should be refreshed.
+- `_source/` holds the text of the previous website and the old images for reference.
