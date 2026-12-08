@@ -166,7 +166,7 @@ def nav(p, current):
           <button class="nav-link" type="button" aria-expanded="false" aria-controls="mega-ind">Industries {icon('chev', 'chev')}</button>
           <div class="mega mega--narrow" id="mega-ind"><ul>{ind}</ul><div class="mega-foot"><a class="link" href="{p.url('industries-collaboration')}">View all industries</a></div></div>
         </li>
-        <li class="nav-item"><a class="nav-link" href="{p.url('transport-management-system')}"{cur('transport-management-system')}>TMS solution</a></li>
+        <li class="nav-item"><a class="nav-link" href="{p.url('transport-management-system')}"{cur('transport-management-system')}>JJKM TMS</a></li>
         <li class="nav-item"><a class="nav-link" href="{p.url('')}#approach">Our approach</a></li>
         <li class="nav-item"><a class="nav-link" href="{p.url('faq-supply-chain-management')}"{cur('faq-supply-chain-management')}>FAQ</a></li>
         <li class="nav-cta"><a class="btn btn--primary" href="{p.url('contact-call-us-now')}">Contact us</a></li>
@@ -212,7 +212,7 @@ def footer(p):
       <div><h2>Industries</h2><ul>{ind}</ul></div>
       <div><h2>Company</h2><ul>
         <li><a href="{p.url('about-us-supply-chain-optimization-3pl-services')}">About us</a></li>
-        <li><a href="{p.url('transport-management-system')}">TMS solution</a></li>
+        <li><a href="{p.url('transport-management-system')}">JJKM TMS</a></li>
         <li><a href="{p.url('')}#approach">Our approach</a></li>
         <li><a href="{p.url('faq-supply-chain-management')}">FAQ</a></li>
         <li><a href="{p.url('contact-call-us-now')}">Contact us</a></li>
@@ -312,7 +312,7 @@ def page_home():
     why = [
         ("briefcase", "Senior industry experience", "Our consultants have held senior leadership and board-level roles, and several have led the supply chain organisations of major shippers."),
         ("swap", "Both sides of the table", "Our experts have worked on both the shipper and the carrier side, so we understand what drives the providers you negotiate with."),
-        ("scale", "Independent advice", "As independent consultants, we give objective analysis and recommend technology sized to your business goals."),
+        ("scale", "Technology that fits", "We recommend technology sized to your business goals, and offer our own transport management system, the JJKM TMS."),
         ("wrench", "Support through implementation", "We don't stop at recommendations. We work with your team, and a Project Champion on your side, until the changes are in place."),
         ("handshake", "Mergers and acquisitions", "Our network in the 3PL sector gives us access to acquisition-ready targets and to clients who are looking to acquire."),
         ("shield", "Safety first", "We help make sure operations prevent injuries, accidents, spills, product loss and environmental damage."),
@@ -379,9 +379,9 @@ def page_home():
 <section class="section on-navy tms-band" aria-labelledby="tmsb-h">
   <div class="wrap tms-band-grid">
     <div data-reveal="left">
-      <span class="kicker">Solution</span>
-      <h2 class="h-2xl" id="tmsb-h">Transport management system</h2>
-      <p class="lede">One system for road transport, from order intake to planning, live tracking, control tower, proof of delivery and billing.</p>
+      <span class="kicker">Our product</span>
+      <h2 class="h-2xl" id="tmsb-h">JJKM TMS</h2>
+      <p class="lede">Our own transport management system for road transport, covering order intake, planning, live tracking, control tower, proof of delivery and billing.</p>
       <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap"><a class="btn btn--primary" href="{p.url('transport-management-system')}">See the interactive demo</a><a class="btn btn--ghost" href="{p.url('contact-call-us-now')}?service=transport-management-system">Request a demo</a></p>
     </div>
     <ol class="tms-chain" data-stagger="90">{''.join(f'<li><span>{i}</span>{tms.ico(m["id"], "fl-ico")}<b>{e(m["name"])}</b></li>' for i, m in enumerate(tms.MODULES, 1))}</ol>
@@ -506,12 +506,12 @@ def page_industry(ind):
     return write(ind["slug"], out)
 
 def tms_callout(p):
-    return f'''<div class="callout"><h2>Transport management system</h2><p>See an interactive demo of a transport management system covering order intake, planning, tracking, control tower, proof of delivery and billing.</p><p><a class="btn btn--primary" href="{p.url('transport-management-system')}">View the TMS demo</a></p></div>'''
+    return f'''<div class="callout"><h2>JJKM TMS</h2><p>Alongside our advisory work, we offer our own transport management system, covering order intake, planning, tracking, control tower, proof of delivery and billing.</p><p><a class="btn btn--primary" href="{p.url('transport-management-system')}">See the JJKM TMS demo</a></p></div>'''
 
 def page_tms():
     p = Page("transport-management-system")
-    out = head(p, "Transport Management System (TMS) Solution", "A transport management system covering omni-channel order intake, planning and scheduling, trip and asset tracking, control tower operations, electronic proof of delivery and freight billing.", og_img="control-room") + nav(p, p.slug)
-    out += page_hero(p, [("TMS solution", p.slug)], "Transport management system", "One system for the full cycle of road transport, from the moment an order arrives to the invoice. Orders, plans, trips, exceptions, proof of delivery and billing stay in one place, so everyone works from the same information.", img="control-room", kicker="Solution")
+    out = head(p, "JJKM TMS: Transport Management System", "JJKM TMS is the transport management system from JJKM Ventures, covering omni-channel order intake, planning and scheduling, trip and asset tracking, control tower operations, electronic proof of delivery and freight billing.", og_img="control-room") + nav(p, p.slug)
+    out += page_hero(p, [("JJKM TMS", p.slug)], "JJKM TMS", "Our own transport management system for the full cycle of road transport, from the moment an order arrives to the invoice. Orders, plans, trips, exceptions, proof of delivery and billing stay in one place, so everyone works from the same information.", img="control-room", kicker="Transport management system")
     out += tms.body(p, icon, p.url("contact-call-us-now") + "?service=transport-management-system", p.url("") + "#approach")
     out += cta(p) + footer(p)
     return write(p.slug, out)
@@ -604,7 +604,7 @@ def page_contact():
     p = Page("contact-call-us-now")
     out = head(p, "Contact Us", "Contact JJKM Ventures in Kolkata. Call +91 97487 32676 or email jjkmventures@gmail.com.", og_img="kolkata-skyline") + nav(p, p.slug)
     out += page_hero(p, [("Contact us", p.slug)], "Contact us", "Fill out the form with your details and we will get in touch to understand your specific needs. You can also call or email us directly.", img="kolkata-skyline", kicker="Contact")
-    svc_opts = '<option value="Transport management system (TMS)" data-slug="transport-management-system">Transport management system (TMS)</option>' + "".join(f'<option value="{e(s["name"])}" data-slug="{s["slug"]}">{e(s["name"])}</option>' for s in SERVICES)
+    svc_opts = '<option value="JJKM TMS (transport management system)" data-slug="transport-management-system">JJKM TMS (transport management system)</option>' + "".join(f'<option value="{e(s["name"])}" data-slug="{s["slug"]}">{e(s["name"])}</option>' for s in SERVICES)
     ind_opts = "".join(f'<option value="{e(i["name"])}" data-slug="{i["slug"]}">{e(i["name"])}</option>' for i in INDUSTRIES) + "<option>Automotive</option><option>Other</option>"
     out += f"""<section class="section"><div class="wrap contact-grid">
   <div class="office" data-reveal="left">

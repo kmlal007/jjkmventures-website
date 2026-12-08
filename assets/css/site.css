@@ -721,3 +721,9 @@ a:hover .more svg, .more:hover svg { transform: translateX(0.25rem); }
 
 /* large screens: scale the whole rem-based system with the viewport (16px at 1440 wide, ~18.5px at 1920, ~22px at 2560, max 24px) */
 @media (min-width: 1440px) { html { font-size: clamp(1rem, 0.52vw + 0.53125rem, 1.5rem); } }
+/* never allow sideways scrolling from entrance offsets; on phones, side reveals rise vertically */
+body { overflow-x: clip; }
+@media (max-width: 1100px) {
+  .js-motion [data-reveal="left"], .js-motion [data-reveal="right"] { transform: translateY(28px); }
+  .js-motion [data-reveal="left"].is-in, .js-motion [data-reveal="right"].is-in { transform: none; }
+}

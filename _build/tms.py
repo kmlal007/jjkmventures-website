@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Transport management system (TMS) solution page: module copy and the interactive demo screens.
+"""JJKM TMS, JJKM's own transport management system: solution page, module copy and the interactive demo screens.
 All demo data is illustrative sample data and is labelled as such on the page."""
 import html
 e = html.escape
