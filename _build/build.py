@@ -5,7 +5,7 @@ Writes every page into website/ as <slug>/index.html, keeping the original site'
 import html, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
 from content import (SITE, SERVICE_GROUPS, SERVICES, INDUSTRIES, APPROACH, APPROACH_INTRO, FAQ, FAQ_TOPICS, HEADLINE, INTRO, ABOUT,
-                     CAPABILITIES, CAPABILITIES_INTRO, CAPABILITY_STRIP, INDUSTRIES_INTRO, FOURPL, FOURPL_INTRO, FOURPL_PRINCIPLE, REDIRECTS)
+                     CAPABILITIES, CAPABILITIES_INTRO, CAPABILITY_STRIP, INDUSTRIES_INTRO, FOURPL, FOURPL_INTRO, FOURPL_PRINCIPLE, REDIRECTS, TEAM)
 import viz
 # The JJKM TMS page (tms.py) is hidden for now: it is not built or linked, and its URL redirects (see REDIRECTS).
 
@@ -586,6 +586,9 @@ def page_about():
     caps = "".join(f'<li><a href="{p.url(slug)}"><span class="n">{n:02d}</span><b>{e(name)}</b>{icon("arrow")}</a></li>' for n, (name, slug) in enumerate(CAPABILITIES, 1))
     inds = "".join(f'<li><a class="link" href="{p.url(i["slug"])}">{e(i["name"])}</a></li>' for i in INDUSTRIES)
     strip = "".join(f"<li>{e(c)}</li>" for c in CAPABILITY_STRIP)
+    avatar = '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e6ebf1"/><circle cx="60" cy="47" r="21" fill="#b8c4d2"/><path d="M20 120c4-26 20-40 40-40s36 14 40 40z" fill="#b8c4d2"/></svg>'
+    team = "".join(f'<li><figure class="team-photo">{f"""<img src="{p.asset('img/team/' + m['photo'])}" alt="{e(m['name'])}" loading="lazy" width="480" height="600">""" if m["photo"] else avatar}</figure>'
+                   f'<h3>{e(m["name"])}</h3><p class="team-role">{e(m["role"])}</p><p>{e(m["bio"])}</p></li>' for m in TEAM)
     out += f"""
 <section class="section">
   <div class="wrap detail">
@@ -599,6 +602,12 @@ def page_about():
       <ul class="ticks">{inds}</ul>
       <a class="btn btn--primary" href="{p.url('contact-call-us-now')}">Contact us</a>
     </aside>
+  </div>
+</section>
+<section class="section" aria-labelledby="team-h">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="kicker">Our team</span><h2 class="h-2xl" id="team-h">The people behind JJKM</h2><p class="lede">Senior industry professionals with operational, strategic and commercial experience across logistics, distribution, new energy and industrial supply chains.</p></div></div>
+    <ul class="team" data-stagger="90">{team}</ul>
   </div>
 </section>
 <section class="section section--mist" aria-labelledby="cap-h">

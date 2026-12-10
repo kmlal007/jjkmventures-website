@@ -50,6 +50,17 @@ CAPABILITY_STRIP = ["4PL services", "3PL services", "Renewable energy supply cha
                     "Road and transport safety", "Control tower", "M&A and due diligence"]
 INDUSTRIES_INTRO = "Our experience and capabilities are relevant across asset-intensive, distribution-led and emerging industries."
 
+# ---------------------------------------------------------------- team (placeholders until the client sends names, bios and photos)
+# To fill in: set name, role and bio, and set photo to a file name in assets/img/team/ (for example "partner-1.jpg").
+TEAM = [
+    {"name": "Partner name", "role": "Partner", "photo": None,
+     "bio": "A short profile will appear here: background, industries worked in, leadership roles held and areas of expertise."},
+    {"name": "Partner name", "role": "Partner", "photo": None,
+     "bio": "A short profile will appear here: background, industries worked in, leadership roles held and areas of expertise."},
+    {"name": "Partner name", "role": "Partner", "photo": None,
+     "bio": "A short profile will appear here: background, industries worked in, leadership roles held and areas of expertise."},
+]
+
 # ---------------------------------------------------------------- how we deliver (client proposal)
 APPROACH_INTRO = ("Our advisory engagements follow a structured, collaborative and outcome-focused approach. We work closely with client "
                   "teams from diagnosis through implementation and continuous improvement.")
@@ -133,26 +144,29 @@ SERVICES = [
     {
         "slug": "3pl-services", "group": "operations", "img": "dc-forklifts", "viz": "flow", "process": None,
         "name": "3PL services",
-        "short": "Logistics execution covering transportation, warehousing, distribution and associated operational support.",
+        "short": "Logistics execution covering transportation, warehousing, distribution and associated operational support, through partner assets.",
         "title": "3PL Services: Transportation, Warehousing and Distribution",
-        "desc": "3PL services from JJKM Ventures: logistics execution solutions covering transportation, warehousing, distribution and associated operational support.",
+        "desc": "3PL services from JJKM Ventures: logistics execution covering transportation, warehousing, distribution and associated operational support, delivered through a network of partner transporters and warehouses.",
         "lede": "Logistics execution solutions covering transportation, warehousing, distribution and associated operational support.",
-        # TODO(client): confirm how 3PL services are delivered (own assets, partner network or both) and add detail.
         "intro": [
             ("p", "Our 3PL services cover the physical execution of logistics: moving goods, storing them and getting them to your customers, with the operational support that goes with it."),
+            ("p", "We deliver them through a network of partner transporters, warehouses and service providers. JJKM selects the partners for your volumes and routes, coordinates the work and holds every partner to agreed service levels, so you deal with one team instead of many providers."),
+            ("pull", "Partner assets, managed by JJKM to one standard."),
             ("p", "Where you need more than execution, our 4PL services add integrated management and control across every provider involved."),
         ],
         "viz_kicker": "Logistics execution", "viz_title": "Transportation, warehousing and distribution",
-        "viz_lede": "One flow of goods, from movement to storage to delivery, with operational support throughout.",
+        "viz_lede": "One flow of goods, from movement to storage to delivery, run on partner assets with operational support throughout.",
         "includes": [
-            ("Transportation", "Moving goods to match your volumes, routes and delivery requirements."),
-            ("Warehousing", "Receiving, storing and handling goods, with accurate stock records."),
+            ("Transportation", "Partner vehicles matched to your volumes, routes and delivery requirements."),
+            ("Warehousing", "Partner warehouses for receiving, storing and handling goods, with accurate stock records."),
             ("Distribution", "Getting orders to your customers and sites as scheduled."),
+            ("Partner selection and management", "We select and onboard transporters and warehouse partners, and manage them against agreed service levels."),
             ("Operational support", "The documentation, coordination and reporting that keep day-to-day logistics running."),
+            ("Performance reporting", "Regular reporting on delivery, stock and service performance across all partners."),
         ],
-        "questions": ["Do we have the transport and warehousing capacity for our volumes?", "How do we keep deliveries on schedule as the business grows?", "Which logistics activities should we run ourselves, and which should a partner run?"],
+        "questions": ["Do we have the transport and warehousing capacity for our volumes?", "How do we keep deliveries on schedule as the business grows?", "How do we get one point of accountability across several logistics providers?"],
         "outcomes": ["Cost", "Service", "Productivity", "Safety"],
-        "covers": ["Transportation", "Warehousing", "Distribution", "Associated operational support"],
+        "covers": ["Transportation", "Warehousing", "Distribution", "Associated operational support", "Delivered through partner assets"],
     },
     {
         "slug": "renewable-energy-supply-chain", "group": "energy", "img": "solar-park", "viz": "energy", "process": "advisory",
@@ -237,24 +251,28 @@ SERVICES = [
         "name": "Sustainability and ESG risk mitigation",
         "short": "Identify and address supply chain sustainability risks, strengthen ESG practices and improve resilience.",
         "title": "Sustainability and ESG Risk Mitigation in the Supply Chain",
-        "desc": "Support to identify and address supply chain sustainability risks, strengthen ESG practices and improve operational resilience.",
+        "desc": "Support to identify and address supply chain sustainability risks, measure logistics emissions, strengthen ESG practices with suppliers and transporters, and improve operational resilience.",
         "lede": "Support to identify and address supply chain sustainability risks, strengthen ESG practices and improve operational resilience.",
-        # TODO(client): the proposal gives one line for this service; confirm scope and add detail.
+        # TODO(client): draft written from general knowledge at the client's request; replace with JJKM's own scope.
         "intro": [
-            ("p", "Sustainability risks sit across the whole supply chain: with suppliers, in transport and warehousing, and in distribution to customers. We help you find them, prioritise them and act on them."),
-            ("p", "Better resource use, lower emissions and safe, compliant operations also reduce cost and make the supply chain more resilient."),
+            ("p", "For most businesses, the largest share of environmental and social risk sits outside their own sites: with suppliers, in transport and warehousing, and in distribution to customers. Customers, lenders and regulators increasingly expect companies to know where those risks are and what is being done about them."),
+            ("p", "We help you map sustainability risks across the supply chain, measure the emissions from your logistics, and agree practical actions with your suppliers and transporters. Because we work in supply chain operations every day, the actions we recommend are ones operations teams can carry out."),
+            ("pull", "Better resource use, lower emissions and safe, compliant operations also reduce cost and make the supply chain more resilient."),
+            ("p", "Where you report on sustainability, for example under SEBI's Business Responsibility and Sustainability Reporting (BRSR), we help you gather reliable supply chain and value-chain data to support it."),
         ],
         "viz_kicker": "Risk review", "viz_title": "Sustainability risks across the supply chain",
         "viz_lede": "We review each stage of the chain, flag where sustainability risks sit and agree the actions to address them.",
         "includes": [
-            ("Risk identification and prioritisation", "Review the supply chain end to end for environmental, social and governance risks, and rank them by likelihood and impact."),
-            ("ESG practices", "Strengthen policies, procedures and standards for suppliers and service providers."),
-            ("Resource and energy use", "Reduce waste, conserve energy and make better use of resources."),
-            ("Operational resilience", "Mitigations such as diversified supply and contingency plans."),
+            ("Supply chain ESG risk assessment", "Review suppliers, transport, warehousing and distribution for environmental, social and governance risks, ranked by likelihood and impact."),
+            ("Logistics emissions baseline", "Measure transport and warehousing emissions using recognised methods such as the GLEC Framework and ISO 14083, and find the biggest sources."),
+            ("Green logistics", "Reduce emissions through load consolidation, route planning, mode shift to rail, fuel efficiency and cleaner vehicles."),
+            ("Supplier and transporter standards", "Codes of conduct, onboarding checks and audits covering safety, labour practices and environmental compliance."),
+            ("Reporting support", "Reliable supply chain data for BRSR and other sustainability disclosures."),
+            ("Operational resilience", "Identify concentration and climate-related risks, and build mitigations such as alternative suppliers and contingency plans."),
         ],
-        "questions": ["Where are the sustainability risks in our supply chain?", "Which risks should we address first?", "How do we strengthen ESG practices with our suppliers and transporters?"],
-        "outcomes": ["Sustainability risks", "ESG practices", "Operational resilience"],
-        "covers": ["Supply chain sustainability risks", "ESG practices", "Operational resilience"],
+        "questions": ["Where are the sustainability risks in our supply chain?", "What are the emissions from our logistics, and how can we reduce them?", "How do we raise ESG standards with our suppliers and transporters?", "Do we have the supply chain data we need for sustainability reporting?"],
+        "outcomes": ["Sustainability risks", "Logistics emissions", "ESG practices", "Operational resilience"],
+        "covers": ["Supply chain ESG risk assessment", "Logistics emissions baseline", "Green logistics", "Supplier and transporter standards", "Reporting support", "Operational resilience"],
     },
     {
         "slug": "efficiency-and-productivity-enhancement", "group": "advisory", "img": "steel-coils-store", "viz": "levers", "process": "advisory",
@@ -339,28 +357,32 @@ INDUSTRIES = [
         "slug": "industrial-gases-cryogenic-logistics", "img": "gas-tankers", "hero": "gas-plant",
         "name": "Industrial gases and cryogenic logistics",
         "title": "Industrial Gases and Cryogenic Logistics",
-        "desc": "Supply chain, logistics and safety support for industrial gases and cryogenic liquids in India: cryogenic handling, distribution, transport safety and control tower operations.",
-        "short": "Cryogenic handling, distribution and transport safety.",
+        "desc": "Supply chain, logistics and safety support for industrial gases and cryogenic liquids in India: bulk liquid distribution, cylinder logistics, cryogenic handling, transport safety and control tower operations.",
+        "short": "Bulk liquid, cylinder and cryogenic logistics with transport safety.",
         "lede": "Industrial gases and cryogenic liquids need supply chains where safety, product integrity and reliable delivery come first. Cryogenic supply chain and safety is one of our core capabilities.",
-        # TODO(client): add the team's industrial gases experience and any sector context to include.
+        # TODO(client): draft written from general knowledge at the client's request; replace with the team's own experience.
         "fact": ("Cryogenic supply chain and safety", "One of our core capabilities, alongside road and transport safety and control tower operations."),
         "context": [
-            "The cryogenic liquid and gas segment is expanding as healthcare, industrial manufacturing and energy use more liquefied gases.",
-            "Moving these products is specialised work. They must be kept at very low temperatures, handled as hazardous goods and delivered to customers whose operations depend on them.",
+            "Industrial gases such as oxygen, nitrogen, argon, carbon dioxide and hydrogen are essential to steel, chemicals, healthcare, electronics, food and many other industries. The cryogenic liquid and gas segment is expanding as these industries use more liquefied gases.",
+            "Gases reach customers in three main ways: as bulk cryogenic liquid in specialised road tankers, in high-pressure cylinders, and by pipeline or on-site plants for the largest users. Each needs its own logistics, and cryogenic liquids must be kept at very low temperatures and handled as hazardous goods throughout.",
+            "Our team's experience in industrial gas supply chains covers bulk liquid distribution, cylinder logistics and the safety systems around them, and members of the team were among those who designed and ran India's first LNG logistics network.",
         ],
         "stats": [],
         "challenges": [
-            ("Product integrity", "Cryogenic products must stay cold through storage and transport, with losses kept to a minimum."),
-            ("Safety-critical handling", "Hazardous goods need strict procedures, trained drivers and safe equipment."),
-            ("Reliable supply", "Customers such as hospitals and plants depend on deliveries arriving on time."),
+            ("Product integrity", "Cryogenic products must stay cold through storage and transport, with boil-off losses kept to a minimum."),
+            ("Safety-critical handling", "Hazardous goods need strict procedures, trained drivers, safe equipment and compliance with PESO rules for pressure vessels and cylinders."),
+            ("Reliable supply", "Customers such as hospitals and plants depend on deliveries arriving before their tanks run low."),
+            ("Asset utilisation", "Cryogenic tankers and cylinders are expensive, so idle time and empty running cost a great deal."),
+            ("Cylinder tracking", "Cylinders circulate between filling plants, distributors and customers, and are easily lost without good tracking."),
+            ("Demand swings", "Demand can rise sharply, as the medical oxygen shortage of 2021 showed, so the network needs surge capacity and contingency plans."),
         ],
         "help": [
+            ("Bulk liquid distribution", "Plan tanker routes and delivery schedules around customer tank levels, including telemetry-based replenishment."),
+            ("Cylinder logistics", "Filling, distribution, tracking and the return of empty cylinders, with fewer losses."),
             ("Cryogenic handling", "Processes for storing and transporting cryogenic liquids safely, with minimal losses."),
-            ("Road and transport safety", "Safety management systems, driver training, route risk assessment and audits."),
-            ("Distribution planning", "Deliveries and routes planned so customers are supplied reliably at lower cost."),
+            ("Road and transport safety", "Safety management systems, driver training, route risk assessment and audits for hazardous goods."),
             ("Control tower", "Vehicle and shipment tracking, with exceptions managed as they happen."),
-            ("4PL operations", "Integrated management of fleet, vendors, documentation and performance."),
-            ("Regulatory compliance", "Operations aligned with the standards that apply to hazardous goods."),
+            ("Regulatory compliance", "Operations aligned with the SMPV(U) Rules, the Gas Cylinders Rules and other standards that apply."),
         ],
     },
     {
@@ -373,10 +395,10 @@ INDUSTRIES = [
         "fact": ("6th largest", "India's rank among the world's chemical producers (3rd in Asia)."),
         "context": [
             "The Indian oil and gas industry is set for significant growth, driven by rising demand for petroleum products and expanding gas pipeline capacity. The downstream sector in particular is expected to grow with energy demand.",
-            "The chemical industry covers bulk chemicals, specialty chemicals, agrochemicals, petrochemicals, polymers and fertilisers, and contributes around 7% of India's GDP.",
+            "The chemical industry covers bulk chemicals, specialty chemicals, agrochemicals, petrochemicals, polymers and fertilisers, and is one of the largest chemical sectors in the world.",
         ],
-        "stats": [("US$220 bn", "Estimated value of India's chemical industry"), ("US$300 bn", "Expected value by 2030"), ("~7%", "Chemicals' contribution to India's GDP")],
-        "stats_note": "Source: published industry estimates, 2024.",  # TODO(client): refresh with a current, named source
+        "stats": [("~US$220 bn", "Size of India's chemical industry in 2023"), ("US$400–450 bn", "Projected size by 2030"), ("Up to US$1 tn", "Projected size by 2040")],
+        "stats_note": "Source: NITI Aayog, Chemical Industry: Powering India's Participation in Global Value Chains (July 2025).",
         "challenges": [
             ("Transport intensity", "Longer supply lines make distribution transport-heavy."),
             ("Complex logistics", "Shipping lines, transporters and environmental agencies all add complexity."),
@@ -405,9 +427,10 @@ INDUSTRIES = [
         "context": [
             "India's green hydrogen story formally began with the National Green Hydrogen Mission (NGHM) in January 2023. Its aim is to make India a global hub for producing, using and exporting green hydrogen and its derivatives.",
             "The government followed with a supply-side incentive programme, Strategic Interventions for Green Hydrogen Transition (SIGHT), in June 2023. It supports domestic manufacturing of electrolysers and the production of green hydrogen.",
+            "By early 2026, about 8.62 lakh tonnes a year of green hydrogen production had been awarded under SIGHT, but only around 8,000 tonnes a year had been commissioned. Building the supply chains to store, move and deliver the product is one of the steps between the two.",
         ],
-        "stats": [("5 MMTPA", "Green hydrogen production target by 2030"), ("₹17,490 cr", "SIGHT programme outlay, announced June 2023"), ("2", "SIGHT incentive mechanisms: electrolyser manufacturing and green hydrogen production")],
-        "stats_note": "Source: National Green Hydrogen Mission and SIGHT announcements, 2023.",
+        "stats": [("5 MMTPA", "Green hydrogen production target by 2030"), ("8.62 lakh TPA", "Production capacity awarded under SIGHT"), ("~8,000 TPA", "Production capacity commissioned by February 2026")],
+        "stats_note": "Sources: Ministry of New and Renewable Energy, National Green Hydrogen Mission progress updates (December 2025 and February 2026).",
         "challenges": [
             ("Infrastructure gaps", "There is little dedicated infrastructure for hydrogen yet."),
             ("Technology barriers", "Efficient production and distribution need advanced technology."),
@@ -430,24 +453,32 @@ INDUSTRIES = [
         "slug": "automotive-supply-chain", "img": "auto-assembly", "hero": "auto-assembly",
         "name": "Automobile and automotive",
         "title": "Automobile and Automotive Supply Chain Consulting",
-        "desc": "Supply chain consulting and 4PL support for automobile and automotive supply chains in India: inbound parts logistics, visibility, vendor management and transport safety.",
+        "desc": "Supply chain consulting and 4PL support for automobile and automotive supply chains in India: inbound parts logistics, in-plant material flow, finished vehicle distribution, spare parts, visibility and transport safety.",
         "short": "Parts, plants and distribution on tight schedules.",
-        "lede": "Automotive supply chains run on tight schedules, with parts arriving from many suppliers and finished products going out to dealers and customers. We help make them efficient, visible and safe.",
-        # TODO(client): add the team's automotive experience and any sector context to include.
-        "fact": ("Tight schedules", "Production lines depend on parts arriving on time, in sequence and in the right condition."),
+        "lede": "Automotive supply chains run on tight schedules, with parts arriving from many suppliers and finished vehicles going out to dealers and customers. We help make them efficient, visible and safe.",
+        # TODO(client): draft written from general knowledge at the client's request; replace with the team's own experience.
+        "fact": ("3rd largest", "India's rank among the world's automobile markets by vehicle sales."),
         "context": [
-            "Automotive supply chains link many tiers of suppliers to assembly plants, and plants to dealers and customers. A delay anywhere in the chain can stop a line or hold up deliveries.",
-            "That makes visibility, reliable transport and close coordination with service providers especially important.",
+            "India is one of the world's largest automobile markets and manufacturing bases, across two-wheelers, passenger vehicles, commercial vehicles and tractors, with a growing electric vehicle segment and a large component industry serving both domestic plants and exports.",
+            "Automotive supply chains link many tiers of suppliers to assembly plants, and plants to dealers and customers. Lines run on just-in-time and often just-in-sequence supply, so a delay anywhere in the chain can stop production or hold up deliveries.",
+            "Our team's automotive experience covers inbound parts logistics, in-plant material flow and outbound distribution, which makes visibility, reliable transport and close coordination with service providers the focus of our work.",
         ],
         "stats": [],
-        "challenges": [],
+        "challenges": [
+            ("Just-in-time supply", "Parts must arrive on time and in sequence, with little buffer stock at the line."),
+            ("Multi-tier visibility", "Problems at second- and third-tier suppliers are often seen too late."),
+            ("Damage-free delivery", "Finished vehicles and sensitive parts need careful handling and inspection at every hand-over."),
+            ("Dealer network spread", "Dealers are spread across the country, from metros to small towns, with uneven volumes."),
+            ("Spare parts availability", "Aftermarket parts must be available quickly across a long tail of part numbers."),
+            ("Electric vehicle transition", "Batteries bring new handling, storage and safety requirements."),
+        ],
         "help": [
-            ("Supply chain design", "Networks and operating models that balance cost, service and resilience."),
-            ("Inbound logistics", "Coordinated movement of parts from suppliers to plants."),
-            ("Control tower", "Shipment visibility and exception management across the chain."),
-            ("Vendor management", "Transporter and vendor coordination, capacity planning and service-level compliance."),
-            ("Productivity", "Diagnostics and improvement programmes focused on cost and asset utilisation."),
-            ("Road and transport safety", "Safety management systems, driver training and audits."),
+            ("Inbound parts logistics", "Milk runs, supplier consolidation and scheduled deliveries that keep the line supplied."),
+            ("In-plant logistics", "Material flow from receiving to the line, with less handling and shorter lead times."),
+            ("Finished vehicle distribution", "Car-carrier and dealer delivery planning, with damage and transit time under control."),
+            ("Spare parts distribution", "Warehouse and distribution networks for aftermarket parts."),
+            ("Control tower and vendor management", "Shipment visibility, exception management and transporter performance across the chain."),
+            ("Road and transport safety", "Safety management systems, driver training and audits for your transporters."),
         ],
     },
     {
@@ -462,8 +493,8 @@ INDUSTRIES = [
             "Supply chain management underpins cost efficiency, inventory management and quality control in steel. It keeps production scheduling smooth, mitigates risk, supports sustainability and gets high-quality products to customers on time.",
             "The Indian steel industry is broadly classified into major producers, main producers and secondary producers, each with distinct logistics needs.",
         ],
-        "stats": [("9–10%", "Estimated growth in domestic steel demand in FY25 (ICRA)"), ("123–127 MT", "Estimated steel production in FY24, growth of 4–7%"), ("5–7.3%", "Projected growth range in steel demand (Deloitte)")],
-        "stats_note": "Sources: ICRA, Deloitte and industry estimates for FY24 and FY25.",  # TODO(client): refresh
+        "stats": [("168.4 MT", "Crude steel production in FY2025-26, up 10.7%"), ("~164 MT", "Finished steel consumption in FY2025-26, up 7–8%"), ("~220 MT", "Installed steelmaking capacity, FY2025-26")],
+        "stats_note": "Source: Ministry of Steel, FY2025-26 data.",
         "challenges": [],
         "help": [
             ("Inventory management", "Inventory control systems that balance supply with demand and minimise holding costs."),
@@ -484,13 +515,13 @@ INDUSTRIES = [
         "desc": "Supply chain management consulting for India's manufacturing and industrial goods sector: streamlining operations, reducing cost, managing risk and supporting sustainability.",
         "short": "Efficient, cost-effective supply chains for manufacturers.",
         "lede": "Manufacturing is a key driver of India's growth, across automotive, engineering, chemicals, pharmaceuticals and consumer durables. We help manufacturers build supply chains that are efficient, cost-effective and resilient.",
-        "fact": ("16–17% of GDP", "Manufacturing's contribution to India's GDP before the pandemic."),
+        "fact": ("Under 14% of GVA", "Manufacturing's share of India's gross value added, down from about 18% two decades ago."),
         "context": [
             "Advanced technology and digital transformation are now essential to staying competitive, making manufacturing more automated and process-driven.",
             "Effective supply chain management streamlines operations, reduces cost, protects quality and adds flexibility. It supports sustainability by using resources better and cutting emissions, and it keeps deliveries on time and customers satisfied.",
         ],
-        "stats": [("16–17%", "Manufacturing's share of India's GDP, pre-pandemic")],
-        "stats_note": "Pre-pandemic estimate.",  # TODO(client): refresh
+        "stats": [("<14%", "Manufacturing's share of gross value added"), ("₹26.9 lakh cr", "Gross value added by registered manufacturing in 2024-25, up 9.6%")],
+        "stats_note": "Sources: V. Anantha Nageswaran and Rose Mary Abraham, Mint (September 2025); MoSPI, Annual Survey of Industries 2024-25.",
         "challenges": [],
         "help": [
             ("Optimising operations", "Find inefficiencies and recommend improvements."),
@@ -508,13 +539,13 @@ INDUSTRIES = [
         "desc": "Consulting for third-party logistics (3PL) companies and logistics service providers in India: strategy, operations, technology, compliance and both organic and inorganic growth.",
         "short": "Strategy, operations and growth for logistics companies.",
         "lede": "India's 3PL industry is growing fast, driven by more complex supply chains, globalisation and the push to cut cost. We help 3PL companies and logistics service providers grow, both organically and through acquisitions.",
-        "fact": ("US$56.88 billion", "Projected size of India's 3PL market by 2029, up from about US$40 billion."),
+        "fact": ("~US$36 billion", "Estimated size of India's 3PL market in 2025."),
         "context": [
             "The market covers domestic and international transportation management, value-added warehousing, cold chain, coastal shipping and container freight stations. Growth in manufacturing, new energy, FMCG, retail and e-commerce is driving demand.",
             "E-commerce, government programmes such as Make in India and the National Infrastructure Pipeline, new technology, urbanisation and quick commerce are all opening new opportunities in high-value goods, bulky shipments and reverse logistics.",
         ],
-        "stats": [("~US$40 bn", "Estimated value of India's 3PL market at the start of the projection period"), ("US$56.88 bn", "Projected market size by 2029"), ("7.28%", "Projected compound annual growth rate")],
-        "stats_note": "Source: published market estimates, 2024.",  # TODO(client): refresh with a current, named source
+        "stats": [("~US$36 bn", "Estimated market size, 2025"), ("US$50.6 bn", "Projected market size by 2031 (Mordor Intelligence)"), ("5.8–8.2%", "Range of projected annual growth rates in published forecasts")],
+        "stats_note": "Sources: Mordor Intelligence (2026–2031 forecast), Credence Research and Expert Market Research (2025–2035 forecasts).",
         "challenges": [
             ("Inadequate infrastructure", "Poor roads and high logistics costs hold the sector back."),
             ("Cost and efficiency", "Logistics costs are high and operations often inefficient."),
@@ -559,7 +590,7 @@ FAQ = [
     ("services", "What does your road and transport safety work cover?",
      "Transport safety strategy, safety management systems, risk assessment, driver engagement, training, audits and implementation support."),
     ("4pl", "What is the difference between your 3PL and 4PL services?",
-     "3PL services are logistics execution: transportation, warehousing, distribution and associated operational support. Under our 4PL model, we take end-to-end operational responsibility for managing and coordinating defined supply chain activities, bringing people, processes, technology, transporters and other service providers under a common operating framework."),
+     "3PL services are logistics execution: transportation, warehousing, distribution and associated operational support, delivered through our network of partner transporters and warehouses. Under our 4PL model, we take end-to-end operational responsibility for managing and coordinating defined supply chain activities, bringing people, processes, technology, transporters and other service providers under a common operating framework."),
     ("4pl", "What does your 4PL model include?",
      "Operations management and manning; order management and execution; fleet and vendor management; tracking and control tower; documentation, POD validation and ePOD transfer; inventory and stock reconciliation; and performance and continuous improvement."),
     ("4pl", "Do you invoice our customers under the 4PL model?",
