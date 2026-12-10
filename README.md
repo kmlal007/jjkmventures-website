@@ -18,7 +18,7 @@ Then open http://127.0.0.1:8766/ in a browser. On Windows you can also double-cl
 - All page text (positioning, services, industries, advisory approach, 4PL model, FAQ) is in `_build/content.py`. It follows the client's proposed copy in `_source/JJJM Website inputs.docx`; lines marked `TODO(client)` still need the client's input.
 - Page layouts are in `_build/build.py`. The animated diagram on each service page is in `_build/viz.py` (chosen by each service's `viz` key).
 - Retired URLs from the old site redirect to their closest page; the list is `REDIRECTS` in `content.py`.
-- The JJKM TMS page is hidden for now: `_build/tms.py` is kept but not built or linked, and `/transport-management-system/` redirects to the control tower service. To bring it back, restore `page_tms()` and its links from commit 7614f0c.
+- The JJKM TMS page (`/transport-management-system/`) is built from `_build/tms.py`: the solution page, its module copy and the interactive demo screens (sample data, labelled as such).
 - Styles are in `assets/css/site.css`; behaviour (menus, slideshow, animations, form) is in `assets/js/site.js`.
 
 After editing, rebuild every page:

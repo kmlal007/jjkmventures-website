@@ -165,7 +165,7 @@ def deal():
 def entry():
     stages = [("Understand", "Market, demand and service landscape"), ("Establish", "Entry plan and business setup"),
               ("Set up operations", "Logistics, processes and service providers"), ("Scale and develop", "New locations and markets")]
-    extra = f'<p class="pt-region">{ico("pin")}India and the wider Indian Subcontinent</p>'
+    extra = f'<p class="pt-region">{ico("pin")}India and the wider Indian Subcontinent, the Middle East and South East Asia</p>'
     return _fig("vz-entry", _path(stages, extra, "pt--route"))
 
 VIZ = {"orbit": orbit, "network": network, "flow": flow, "energy": energy, "risk": risk, "tower": tower,

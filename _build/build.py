@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from content import (SITE, SERVICE_GROUPS, SERVICES, INDUSTRIES, APPROACH, APPROACH_INTRO, FAQ, FAQ_TOPICS, HEADLINE, INTRO, ABOUT,
                      CAPABILITIES, CAPABILITIES_INTRO, CAPABILITY_STRIP, INDUSTRIES_INTRO, FOURPL, FOURPL_INTRO, FOURPL_PRINCIPLE, REDIRECTS, TEAM)
 import viz
-# The JJKM TMS page (tms.py) is hidden for now: it is not built or linked, and its URL redirects (see REDIRECTS).
+import tms
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 # JJKM_OUT=artifact builds a copy with explicit index.html links for hosts that do not resolve folder URLs
@@ -170,6 +170,7 @@ def nav(p, current):
           <button class="nav-link" type="button" aria-expanded="false" aria-controls="mega-ind">Industries {icon('chev', 'chev')}</button>
           <div class="mega mega--narrow" id="mega-ind"><ul>{ind}</ul><div class="mega-foot"><a class="link" href="{p.url('industries-collaboration')}">View all industries</a></div></div>
         </li>
+        <li class="nav-item"><a class="nav-link" href="{p.url('transport-management-system')}"{cur('transport-management-system')}>JJKM TMS</a></li>
         <li class="nav-item"><a class="nav-link" href="{p.url('')}#approach">Our approach</a></li>
         <li class="nav-item"><a class="nav-link" href="{p.url('faq-supply-chain-management')}"{cur('faq-supply-chain-management')}>FAQ</a></li>
         <li class="nav-cta"><a class="btn btn--primary" href="{p.url('contact-call-us-now')}">Contact us</a></li>
@@ -215,6 +216,7 @@ def footer(p):
       <div><h2>Industries</h2><ul>{ind}</ul></div>
       <div><h2>Company</h2><ul>
         <li><a href="{p.url('about-us-supply-chain-optimization-3pl-services')}">About us</a></li>
+        <li><a href="{p.url('transport-management-system')}">JJKM TMS</a></li>
         <li><a href="{p.url('')}#approach">Our approach</a></li>
         <li><a href="{p.url('faq-supply-chain-management')}">FAQ</a></li>
         <li><a href="{p.url('contact-call-us-now')}">Contact us</a></li>
@@ -320,7 +322,7 @@ def page_home():
     ld = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": SITE["legal"], "url": SITE["domain"],
           "logo": SITE["domain"] + "/assets/img/logo-512.png", "telephone": SITE["phone"], "email": SITE["email"],
           "address": {"@type": "PostalAddress", "addressLocality": "Kolkata", "addressRegion": "West Bengal", "addressCountry": "IN"},
-          "areaServed": ["India", "Indian Subcontinent"],
+          "areaServed": ["India", "Indian Subcontinent", "Middle East", "South East Asia"],
           "description": "Integrated supply chain consulting, 4PL services and transport safety."}
     out = head(p, "JJKM Ventures | Supply Chain Consulting, 4PL Services & Transport Safety",
                "JJKM Ventures LLP is an India-based supply chain consulting and 4PL services firm: supply chain consulting, 3PL and 4PL services, control tower, road and transport safety, renewable energy supply chains, ESG, M&A and market entry.",
@@ -336,7 +338,7 @@ def page_home():
         ("radar", "Technology-enabled visibility", "Tracking and control tower operations give shipment visibility, exception monitoring and performance dashboards."),
         ("shield", "Transport safety", "Road and transport safety is a core service: strategy, safety management systems, risk assessment, driver engagement, training and audits."),
         ("leaf", "Sustainable growth", "We help clients improve efficiency, strengthen resilience and ESG practices, and grow sustainably."),
-        ("pin", "India and the wider Indian Subcontinent", "We support businesses operating in the region, and new entrants seeking to establish, scale or develop operations."),
+        ("pin", "India and the wider Indian Subcontinent, the Middle East and South East Asia", "We support businesses operating in these regions, and new entrants seeking to establish, scale or develop operations."),
     ]
     why_html = "".join(f'<div class="why-item"><span class="ico">{viz.ico(i, "")}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, t, d in why)
     chain = "".join(f'<li><span>{n}</span>{viz.ico(k, "fl-ico")}<b>{e(t)}</b></li>' for n, (k, t, _) in enumerate(FOURPL, 1))
@@ -440,6 +442,17 @@ def page_home():
     return write("", out)
 
 # ---------------------------------------------------------------- service / industry details
+def tms_callout(p):
+    return f'''<div class="callout"><h2>JJKM TMS</h2><p>Alongside our advisory work, we offer our own transport management system, covering order intake, planning, tracking, control tower, proof of delivery and billing.</p><p><a class="btn btn--primary" href="{p.url('transport-management-system')}">See the JJKM TMS demo</a></p></div>'''
+
+def page_tms():
+    p = Page("transport-management-system")
+    out = head(p, "JJKM TMS: Transport Management System", "JJKM TMS is the transport management system from JJKM Ventures, covering omni-channel order intake, planning and scheduling, trip and asset tracking, control tower operations, electronic proof of delivery and freight billing.", og_img="control-room") + nav(p, p.slug)
+    out += page_hero(p, [("JJKM TMS", p.slug)], "JJKM TMS", "Our own transport management system for the full cycle of road transport, from the moment an order arrives to the invoice. Orders, plans, trips, exceptions, proof of delivery and billing stay in one place, so everyone works from the same information.", img="control-room", kicker="Transport management system")
+    out += tms.body(p, icon, p.url("contact-call-us-now") + "?service=transport-management-system", p.url("") + "#approach")
+    out += cta(p) + footer(p)
+    return write(p.slug, out)
+
 def page_service(s):
     p = Page(s["slug"])
     out = head(p, s["title"], s["desc"], og_img=s["img"]) + nav(p, s["slug"])
@@ -450,7 +463,7 @@ def page_service(s):
     out += f"""
 <section class="section" aria-labelledby="ov-h">
   <div class="wrap detail">
-    <article class="prose" data-reveal><h2 id="ov-h">Overview</h2>{render_body(s['intro'])}</article>
+    <article class="prose" data-reveal><h2 id="ov-h">Overview</h2>{render_body(s['intro'])}{tms_callout(p) if s['slug'] == 'technology-logistics-optimization' else ''}</article>
     <aside class="aside-card" data-reveal="right" aria-labelledby="cov-h">
       <h2 id="cov-h">What this covers</h2>
       <ul class="ticks">{covers}</ul>
@@ -648,7 +661,7 @@ def page_contact():
     p = Page("contact-call-us-now")
     out = head(p, "Contact Us", "Contact JJKM Ventures in Kolkata. Call +91 97487 32676 or email jjkmventures@gmail.com.", og_img="kolkata-skyline") + nav(p, p.slug)
     out += page_hero(p, [("Contact us", p.slug)], "Contact us", "Fill out the form with your details and we will get in touch to understand your specific needs. You can also call or email us directly.", img="kolkata-skyline", kicker="Contact")
-    svc_opts = "".join(f'<option value="{e(s["name"])}" data-slug="{s["slug"]}">{e(s["name"])}</option>' for s in SERVICES)
+    svc_opts = '<option value="JJKM TMS (transport management system)" data-slug="transport-management-system">JJKM TMS (transport management system)</option>' + "".join(f'<option value="{e(s["name"])}" data-slug="{s["slug"]}">{e(s["name"])}</option>' for s in SERVICES)
     ind_opts = "".join(f'<option value="{e(i["name"])}" data-slug="{i["slug"]}">{e(i["name"])}</option>' for i in INDUSTRIES) + "<option>Other</option>"
     out += f"""<section class="section"><div class="wrap contact-grid">
   <div class="office" data-reveal="left">
@@ -758,9 +771,9 @@ if __name__ == "__main__":
              page_legal("privacy-policy", "Privacy policy", "How JJKM Ventures LLP collects, uses and protects personal data."),
              page_legal("terms-and-conditions", "Terms and conditions", "Terms and conditions for using the JJKM Ventures LLP website."),
              *([] if ARTIFACT else [page_404()])]
-    built += [page_service(s) for s in SERVICES] + [page_industry(i) for i in INDUSTRIES]
+    built += [page_service(s) for s in SERVICES] + [page_industry(i) for i in INDUSTRIES] + [page_tms()]
     moved = [redirect(o, n) for o, n in REDIRECTS.items()]
     built.append(page_credits())
     if not ARTIFACT: sitemap([""] + ["about-us-supply-chain-optimization-3pl-services", "services", "industries-collaboration", "faq-supply-chain-management", "contact-call-us-now"]
-            + [s["slug"] for s in SERVICES] + [i["slug"] for i in INDUSTRIES] + ["privacy-policy", "terms-and-conditions", "credits"])
+            + [s["slug"] for s in SERVICES] + [i["slug"] for i in INDUSTRIES] + ["transport-management-system", "privacy-policy", "terms-and-conditions", "credits"])
     print(f"Built {len(built)} pages and {len(moved)} redirects into {OUT}")

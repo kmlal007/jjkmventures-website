@@ -14,7 +14,7 @@ SITE = {
     "email": "jjkmventures@gmail.com",
     "email_2": "angshuman@jjkmventures.com",
     "city": "Kolkata, West Bengal, India",
-    "region": "India and the wider Indian Subcontinent",
+    "region": "India and the wider Indian Subcontinent, the Middle East and South East Asia",
 }
 
 # ---------------------------------------------------------------- positioning (client proposal)
@@ -28,7 +28,7 @@ ABOUT = [
     "improve operational performance, strengthen transport safety and enable sustainable growth.",
     "Our team combines deep operational understanding with strategic and commercial expertise across logistics, distribution, new energy "
     "and industrial supply chains. From advisory and transformation to hands-on 4PL execution, we help clients build resilient, efficient, "
-    "visible and scalable operations across India and the wider Indian Subcontinent.",
+    "visible and scalable operations across India and the wider Indian Subcontinent, the Middle East and South East Asia.",
 ]
 CAPABILITIES_INTRO = "We bring together strategic advisory, operational execution and specialist industry expertise across the following areas:"
 # (name, link slug or None)
@@ -40,7 +40,7 @@ CAPABILITIES = [
     ("Sustainability and ESG risk mitigation", "sustainability-esg-risk-mitigation"),
     ("Supply chain consulting and transformation", "supply-chain-design"),
     ("Productivity, cost and efficiency improvement", "efficiency-and-productivity-enhancement"),
-    ("Market entry and business setup support for new entrants in the Indian Subcontinent", "market-analysis-industry-verticals"),
+    ("Market entry and business setup support for new entrants in the Indian Subcontinent, the Middle East and South East Asia", "market-analysis-industry-verticals"),
     ("Road and transport safety", "safety-supply-chain-management"),
     ("Control tower and transport management", "technology-logistics-optimization"),
     ("Mergers and acquisitions (M&A), business evaluation and due diligence", "m-and-a-with-due-diligence-acquisition-targets"),
@@ -93,7 +93,7 @@ FOURPL_PRINCIPLE = ("JJKM's 4PL role is focused on integrated management, coordi
 SERVICE_GROUPS = [
     ("advisory", "Consulting and advisory", "Strategy, transformation, productivity, ESG, M&A and market entry."),
     ("operations", "Managed operations", "Integrated 4PL management, 3PL execution and control tower operations."),
-    ("energy", "Energy and safety", "Supply chains for emerging energy, and road and transport safety."),
+    ("energy", "Energy and transport safety", "Supply chains for emerging energy, and road and transport safety."),
 ]
 
 # Order follows section 6 of the client's proposal.
@@ -128,7 +128,7 @@ SERVICES = [
     {
         "slug": "4pl-services", "group": "operations", "img": "port-cranes", "viz": "orbit", "process": "4pl",
         "name": "4PL services",
-        "short": "Integrated management and execution of supply chain operations under one operating framework.",
+        "short": "Integrated management and execution of supply chain operations, including operations management, fleet and vendor management, control tower, tracking, documentation and performance governance.",
         "title": "4PL Services: Integrated Supply Chain Management in India",
         "desc": "JJKM's 4PL services: integrated management and execution of supply chain operations, including operations management, fleet and vendor management, control tower, tracking, documentation and performance governance.",
         "lede": "Integrated management and execution of supply chain operations, including operations management, fleet and vendor management, control tower, tracking, documentation and performance governance.",
@@ -327,14 +327,14 @@ SERVICES = [
     {
         "slug": "market-analysis-industry-verticals", "group": "advisory", "img": "port-jnpt", "viz": "entry", "process": "advisory",
         "name": "Market entry and business setup",
-        "short": "Practical support for new entrants to establish, scale or develop operations in India and the wider Indian Subcontinent.",
+        "short": "Practical support for new entrants to establish, scale or develop operations in India and the wider Indian Subcontinent, the Middle East and South East Asia.",
         "title": "Market Entry and Business Setup in India",
-        "desc": "Practical support for new entrants seeking to establish, scale or develop operations in India and the wider Indian Subcontinent.",
-        "lede": "Practical support for new entrants seeking to establish, scale or develop operations in India and the wider Indian Subcontinent.",
+        "desc": "Practical support for new entrants seeking to establish, scale or develop operations in India and the wider Indian Subcontinent, the Middle East and South East Asia.",
+        "lede": "Practical support for new entrants seeking to establish, scale or develop operations in India and the wider Indian Subcontinent, the Middle East and South East Asia.",
         # TODO(client): the proposal gives one line for this service; confirm scope and add detail.
         "intro": [
             ("p", "Entering a new market takes more than a business plan. New entrants need to understand the market, set up operations and logistics, and find reliable service providers."),
-            ("p", "We help new entrants establish their business in India and the wider Indian Subcontinent, drawing on industry insight and a wide network of service providers."),
+            ("p", "We help new entrants establish their business in India and the wider Indian Subcontinent, the Middle East and South East Asia, drawing on industry insight and a wide network of service providers."),
             ("p", "We understand our industry verticals both as service providers and as customers of those services, which lets us assess a market from both sides."),
         ],
         "viz_kicker": "Entry roadmap", "viz_title": "Establish, scale and develop",
@@ -569,7 +569,6 @@ REDIRECTS = {
     "logistics-procurement": "efficiency-and-productivity-enhancement",
     "optimize-profitably-logistics-consulting": "efficiency-and-productivity-enhancement",
     "chemical-industry-enhancing-safety": "oil-and-gas-supply-chain-management",
-    "transport-management-system": "technology-logistics-optimization",  # JJKM TMS page hidden for now (code kept in tms.py)
 }
 
 # ---------------------------------------------------------------- FAQ
@@ -578,7 +577,7 @@ FAQ = [
     ("general", "What does JJKM Ventures do?",
      "JJKM Ventures LLP is an India-based supply chain consulting and 4PL services firm. We partner with businesses to design, transform and manage end-to-end supply chains, improve operational performance, strengthen transport safety and enable sustainable growth."),
     ("general", "Where do you work?",
-     "We work with clients across India and the wider Indian Subcontinent, and support new entrants who want to establish, scale or develop operations in the region."),
+     "We work with clients across India and the wider Indian Subcontinent, the Middle East and South East Asia, and support new entrants who want to establish, scale or develop operations in these regions."),
     ("general", "How can we get started?",
      "Contact us through the website or call us to book an initial discussion. We'll understand your priorities and challenges, and outline how we can help."),
     ("services", "What services do you offer?",
