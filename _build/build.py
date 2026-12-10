@@ -560,7 +560,7 @@ def page_services_index():
         cards = "".join(svc_card(p, s, show_group=False) for s in SERVICES if s["group"] == gk)
         out += f"""<section class="section{' section--mist' if n % 2 else ''}" aria-labelledby="g-{gk}"><div class="wrap">
           <div class="head" data-reveal><div><h2 class="h-xl" id="g-{gk}">{e(gname)}</h2><p class="lede">{e(gdesc)}</p></div></div>
-          <div class="svc-grid" data-stagger="70">{cards}</div></div></section>"""
+          <div class="svc-grid svc-grid--cat" data-stagger="70">{cards}</div></div></section>"""
     out += cta(p) + footer(p)
     return write("services", out)
 

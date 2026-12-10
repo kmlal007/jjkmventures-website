@@ -151,7 +151,7 @@ SERVICES = [
             ("Operational support", "The documentation, coordination and reporting that keep day-to-day logistics running."),
         ],
         "questions": ["Do we have the transport and warehousing capacity for our volumes?", "How do we keep deliveries on schedule as the business grows?", "Which logistics activities should we run ourselves, and which should a partner run?"],
-        "outcomes": ["Reliable delivery", "Capacity", "Cost control"],
+        "outcomes": ["Cost", "Service", "Productivity", "Safety"],
         "covers": ["Transportation", "Warehousing", "Distribution", "Associated operational support"],
     },
     {
@@ -203,7 +203,7 @@ SERVICES = [
             ("Audits and implementation", "Audit operations and transporters against your standards, and help put controls in place."),
         ],
         "questions": ["Where are the highest risks in our transport operations?", "Do our transporters and drivers follow the standards we set?", "Is our safety management system working in practice?"],
-        "outcomes": ["Fewer incidents", "Safer driving", "Compliance", "Lower losses"],
+        "outcomes": ["Transport safety", "Driver engagement", "Compliance", "Audits"],
         "covers": ["Transport safety strategy", "Safety management systems", "Risk assessment", "Driver engagement and training", "Audits", "Implementation support"],
     },
     {
@@ -229,7 +229,7 @@ SERVICES = [
             ("Integration with your systems", "Bring tracking data into your ERP and other systems."),
         ],
         "questions": ["Where are our shipments right now?", "Which deliveries are at risk today, and who is acting on them?", "How are our transporters performing against agreed service levels?"],
-        "outcomes": ["Visibility", "Faster response", "On-time delivery", "Accountability"],
+        "outcomes": ["Visibility", "Exception management", "Operational control", "Performance reporting"],
         "covers": ["Shipment tracking", "Exception management", "Escalation management", "Operational control", "Performance reporting"],
     },
     {
@@ -247,14 +247,13 @@ SERVICES = [
         "viz_kicker": "Risk review", "viz_title": "Sustainability risks across the supply chain",
         "viz_lede": "We review each stage of the chain, flag where sustainability risks sit and agree the actions to address them.",
         "includes": [
-            ("Risk identification", "Review the supply chain end to end for environmental, social and governance risks."),
-            ("Prioritisation", "Rank risks by likelihood and impact, so effort goes where it matters."),
+            ("Risk identification and prioritisation", "Review the supply chain end to end for environmental, social and governance risks, and rank them by likelihood and impact."),
             ("ESG practices", "Strengthen policies, procedures and standards for suppliers and service providers."),
             ("Resource and energy use", "Reduce waste, conserve energy and make better use of resources."),
             ("Operational resilience", "Mitigations such as diversified supply and contingency plans."),
         ],
         "questions": ["Where are the sustainability risks in our supply chain?", "Which risks should we address first?", "How do we strengthen ESG practices with our suppliers and transporters?"],
-        "outcomes": ["Lower risk", "Resilience", "Compliance", "Resource efficiency"],
+        "outcomes": ["Sustainability risks", "ESG practices", "Operational resilience"],
         "covers": ["Supply chain sustainability risks", "ESG practices", "Operational resilience"],
     },
     {
@@ -268,8 +267,8 @@ SERVICES = [
             ("p", "Our aim is to deliver cost savings and better profitability through targeted improvement programmes, with no compromise on safety or quality."),
             ("p", "We start with an operational diagnostic, using data analysis, site visits and interviews to find where cost, time and capacity are lost. Then we build a programme of improvements, ranked by impact."),
         ],
-        "viz_kicker": "Diagnostic", "viz_title": "Where the savings come from",
-        "viz_lede": "The diagnostic breaks cost down by lever, so the improvement programme targets the biggest opportunities first.",
+        "viz_kicker": "Diagnostic", "viz_title": "Breaking cost down by lever",
+        "viz_lede": "The diagnostic shows how much each lever contributes to cost, so the improvement programme targets the biggest opportunities first.",
         "includes": [
             ("Operational diagnostics", "An assessment of freight spend, assets, processes, inventory and the distribution network."),
             ("Asset utilisation", "Get more from the vehicles, equipment and facilities you already have."),
@@ -298,14 +297,13 @@ SERVICES = [
         "viz_kicker": "Deal stages", "viz_title": "From first evaluation to integration",
         "viz_lede": "Each stage builds on the last, so what diligence finds shapes the deal and the integration plan.",
         "includes": [
-            ("Commercial evaluation", "Market opportunity, competitive position and customer base, today and in future."),
-            ("Operational evaluation", "Operations, assets, processes, people and safety, assessed from an operator's point of view."),
+            ("Commercial and operational evaluation", "Market opportunity, customer base, operations, assets, people and safety, assessed from an operator's point of view."),
             ("Business due diligence", "A structured review of the business and its risks, with findings ranked by their effect on the deal."),
             ("Transaction support", "Input to valuation, negotiation and deal structuring."),
             ("Post-acquisition integration", "Integration planning, operational alignment and performance monitoring after the deal."),
         ],
         "questions": ["Is this business as strong commercially and operationally as it looks?", "Which risks affect the price or the structure of the deal?", "What needs to happen in the first months after completion?"],
-        "outcomes": ["Informed decisions", "Price and structure", "Integration"],
+        "outcomes": ["Evaluation", "Due diligence", "Transaction support", "Integration"],
         "covers": ["Commercial and operational evaluation", "Transaction support", "Business due diligence", "Post-acquisition integration support"],
     },
     {
@@ -326,12 +324,11 @@ SERVICES = [
         "includes": [
             ("Market understanding", "Data-driven analysis of demand, competition and the service landscape to support your entry decision."),
             ("Entry and setup planning", "A practical plan for how and where to establish operations."),
-            ("Operations and logistics setup", "Supply chain and logistics operations, from transport and warehousing to processes and systems."),
-            ("Service provider network", "Identify and engage transporters, warehouses and other service providers."),
+            ("Operations and logistics setup", "Supply chain and logistics operations, from transport and warehousing to processes and systems, with reliable service providers."),
             ("Scaling and development", "Support as operations grow into new locations and markets."),
         ],
         "questions": ["Is there room for us in this market, and where should we start?", "How should we set up operations and logistics?", "Which service providers can we rely on?"],
-        "outcomes": ["Faster setup", "Fewer missteps", "A reliable provider network"],
+        "outcomes": ["Market understanding", "Business setup", "Operations", "Service providers"],
         "covers": ["Market understanding", "Business setup", "Operations and logistics setup", "Scaling and development"],
     },
 ]

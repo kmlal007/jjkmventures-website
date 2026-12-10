@@ -1030,3 +1030,5 @@ html:not(.js-motion) .cap-track ul[aria-hidden] { display: none; }
 }
 /* looping visuals stop entirely when the visitor asks for less motion */
 @media (prefers-reduced-motion: reduce) { .viz *, .viz *::before, .viz *::after, .cap-track { animation: none !important; } }
+.svc-grid--cat { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+@media (max-width: 700px) { .hero .lede { font-size: var(--fs-base); line-height: 1.55; margin-bottom: var(--s6); } }

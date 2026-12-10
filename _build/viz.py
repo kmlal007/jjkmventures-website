@@ -145,9 +145,9 @@ def esg():
 # ---------------------------------------------------------------- productivity: cost levers
 def levers():
     bars = [("total", "Current cost to serve", 0, 100), ("lever", "Asset utilisation", 93, 7), ("lever", "Process and labour productivity", 87, 6),
-            ("lever", "Procurement and contracts", 82, 5), ("lever", "Energy and resources", 78, 4), ("total", "Improved cost to serve", 0, 78)]
+            ("lever", "Procurement and contracts", 82, 5), ("lever", "Energy and resources", 78, 4), ("total", "Target cost to serve", 0, 78)]
     cols = "".join(f'<li style="--i:{i}"><span class="wf-area"><i class="wf-bar wf-{k}" style="--b:{b};--h:{h}"></i></span><span class="wf-label">{e(t)}</span></li>' for i, (k, t, b, h) in enumerate(bars))
-    return _fig("vz-levers", f'<ol class="wf">{cols}</ol>', "Illustrative, not to scale")
+    return _fig("vz-levers", f'<ol class="wf">{cols}</ol>', "Illustration of the method, not to scale. It is not a result or a promised saving.")
 
 # ---------------------------------------------------------------- M&A and market entry: staged path
 def _path(stages, extra="", mod=""):
