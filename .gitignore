@@ -9,3 +9,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# client working documents (kept locally, not published)
+_source/*.docx

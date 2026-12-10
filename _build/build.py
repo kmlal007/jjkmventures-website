@@ -4,8 +4,10 @@ Usage:  python website/_build/build.py
 Writes every page into website/ as <slug>/index.html, keeping the original site's URLs."""
 import html, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
-from content import SITE, SERVICE_GROUPS, SERVICES, INDUSTRIES, APPROACH, FAQ, FAQ_TOPICS
-import tms
+from content import (SITE, SERVICE_GROUPS, SERVICES, INDUSTRIES, APPROACH, APPROACH_INTRO, FAQ, FAQ_TOPICS, HEADLINE, INTRO, ABOUT,
+                     CAPABILITIES, CAPABILITIES_INTRO, CAPABILITY_STRIP, INDUSTRIES_INTRO, FOURPL, FOURPL_INTRO, FOURPL_PRINCIPLE, REDIRECTS)
+import viz
+# The JJKM TMS page (tms.py) is hidden for now: it is not built or linked, and its URL redirects (see REDIRECTS).
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 # JJKM_OUT=artifact builds a copy with explicit index.html links for hosts that do not resolve folder URLs
@@ -65,6 +67,8 @@ ALT = {
     "warehouse-scan": "Warehouse worker scanning pallets with a handheld scanner",
     "scanner": "Handheld barcode scanner in a warehouse",
     "dc-forklifts": "Forklifts moving pallets in a distribution centre",
+    "auto-assembly": "Car bodies on an automobile assembly line",
+    "wind-farm": "Wind turbines near Anantapur, Andhra Pradesh",
 }
 
 def icon(name, cls=""):
@@ -123,7 +127,7 @@ def head(p, title, desc, og_img="port-cranes", extra="", body_cls=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full)}</title>
-<meta name="claude:search" content="Website of JJKM Ventures LLP, a supply chain and logistics consultancy in Kolkata, India. Visitors browse services, industries, the firm's approach and FAQs, and contact the firm. Navy and green corporate design with full-width industrial photography, a hero slideshow and scroll animations. A consulting firm website.">
+<meta name="claude:search" content="Website of JJKM Ventures LLP, an India-based supply chain consulting and 4PL services firm in Kolkata. Visitors browse services, industries, how the firm delivers advisory and 4PL work, and FAQs, and contact the firm. Navy and green corporate design with full-width industrial photography, a hero slideshow and animated service diagrams. A consulting firm website.">
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#0b1f33">
@@ -169,7 +173,6 @@ def nav(p, current):
           <button class="nav-link" type="button" aria-expanded="false" aria-controls="mega-ind">Industries {icon('chev', 'chev')}</button>
           <div class="mega mega--narrow" id="mega-ind"><ul>{ind}</ul><div class="mega-foot"><a class="link" href="{p.url('industries-collaboration')}">View all industries</a></div></div>
         </li>
-        <li class="nav-item"><a class="nav-link" href="{p.url('transport-management-system')}"{cur('transport-management-system')}>JJKM TMS</a></li>
         <li class="nav-item"><a class="nav-link" href="{p.url('')}#approach">Our approach</a></li>
         <li class="nav-item"><a class="nav-link" href="{p.url('faq-supply-chain-management')}"{cur('faq-supply-chain-management')}>FAQ</a></li>
         <li class="nav-cta"><a class="btn btn--primary" href="{p.url('contact-call-us-now')}">Contact us</a></li>
@@ -208,14 +211,13 @@ def footer(p):
     <div class="foot-top">
       <div>
         {brand(p)}
-        <p>JJKM Ventures LLP is a supply chain and logistics consultancy based in Kolkata, working with clients across India and Southeast Asia.</p>
+        <p>JJKM Ventures LLP is an India-based supply chain consulting and 4PL services firm, based in Kolkata and working across {SITE['region']}.</p>
         <p><a href="tel:{SITE['phone_href']}">{SITE['phone']}</a><br><a href="mailto:{SITE['email']}">{SITE['email']}</a><br><a href="mailto:{SITE['email_2']}">{SITE['email_2']}</a></p>
       </div>
       <div><h2>Services</h2><ul>{svc}<li><a href="{p.url('services')}">All services</a></li></ul></div>
       <div><h2>Industries</h2><ul>{ind}</ul></div>
       <div><h2>Company</h2><ul>
         <li><a href="{p.url('about-us-supply-chain-optimization-3pl-services')}">About us</a></li>
-        <li><a href="{p.url('transport-management-system')}">JJKM TMS</a></li>
         <li><a href="{p.url('')}#approach">Our approach</a></li>
         <li><a href="{p.url('faq-supply-chain-management')}">FAQ</a></li>
         <li><a href="{p.url('contact-call-us-now')}">Contact us</a></li>
@@ -282,19 +284,38 @@ def render_body(blocks):
 
 def steps_html():
     out = ""
-    for n, (title, when, points) in enumerate(APPROACH, 1):
+    for n, (title, text) in enumerate(APPROACH, 1):
         out += f"""<li class="step" data-reveal style="--d:{(n-1)*160}ms"><span class="step-num" style="--d:{300 + (n-1)*350}ms">{n}</span>
-          <h3>{e(title)}</h3>{f'<span class="when">{e(when)}</span>' if when else ''}
-          <ul>{''.join(f'<li>{e(x)}</li>' for x in points)}</ul></li>"""
+          <h3>{e(title)}</h3><p class="step-text">{e(text)}</p></li>"""
     return f'<ol class="steps"><span class="track" aria-hidden="true"></span>{out}</ol>'
+
+def approach_section(p, mist=True, anchor=True):
+    return f"""<section class="section{' section--mist' if mist else ''}"{' id="approach"' if anchor else ''} aria-labelledby="ap-h">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="kicker">Our approach</span><h2 class="h-2xl" id="ap-h">How we deliver our advisory services</h2>
+    <p class="lede">{e(APPROACH_INTRO)}</p></div></div>
+    {steps_html()}
+  </div>
+</section>
+"""
+
+def fourpl_section(p, mist=False, link=True):
+    return f"""<section class="section{' section--mist' if mist else ''}" id="4pl-model" aria-labelledby="m4-h">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="kicker">4PL delivery model</span><h2 class="h-2xl" id="m4-h">How we deliver our 4PL services</h2>
+    <p class="lede">{e(FOURPL_INTRO[0])}</p></div></div>
+    {viz.model(FOURPL, FOURPL_PRINCIPLE, p.url('4pl-services') if link else None)}
+  </div>
+</section>
+"""
 
 # ---------------------------------------------------------------- home
 SLIDES = [
-    ("gas-plant", "Industrial gases", "Production, storage and distribution"),
-    ("control-room", "Tracking and visibility", "Real-time monitoring of operations"),
-    ("dc-forklifts", "Third-party logistics", "Warehousing and distribution"),
-    ("rail-india", "Steel and bulk freight", "Rail and road logistics"),
-    ("lng-dusk", "LNG and green hydrogen", "Cryogenic supply chains"),
+    ("gas-plant", "Industrial gases", "Cryogenic supply chain and safety"),
+    ("control-room", "Control tower", "Tracking and exception management"),
+    ("dc-forklifts", "3PL and 4PL services", "Transport, warehousing and distribution"),
+    ("rail-india", "Iron, steel and metals", "Rail and road logistics"),
+    ("lng-dusk", "Renewable energy", "Bioenergy, biofuels, LNG and green hydrogen"),
 ]
 
 def page_home():
@@ -302,10 +323,10 @@ def page_home():
     ld = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": SITE["legal"], "url": SITE["domain"],
           "logo": SITE["domain"] + "/assets/img/logo-512.png", "telephone": SITE["phone"], "email": SITE["email"],
           "address": {"@type": "PostalAddress", "addressLocality": "Kolkata", "addressRegion": "West Bengal", "addressCountry": "IN"},
-          "areaServed": ["India", "Southeast Asia"],
-          "description": "Supply chain and logistics consulting for manufacturing, 3PL, chemicals, oil and gas, steel and new energy."}
-    out = head(p, "JJKM Ventures | Supply Chain & Logistics Consulting in India",
-               "JJKM Ventures LLP is a Kolkata-based supply chain and logistics consultancy with over 75 years of combined experience across industrial gases, oil and gas, steel, chemicals, 3PL and new energy.",
+          "areaServed": ["India", "Indian Subcontinent"],
+          "description": "Integrated supply chain consulting, 4PL services and transport safety."}
+    out = head(p, "JJKM Ventures | Supply Chain Consulting, 4PL Services & Transport Safety",
+               "JJKM Ventures LLP is an India-based supply chain consulting and 4PL services firm: supply chain consulting, 3PL and 4PL services, control tower, road and transport safety, renewable energy supply chains, ESG, M&A and market entry.",
                og_img="rail-india", extra=f'<script type="application/ld+json">{json.dumps(ld)}</script>', body_cls="is-home")
     out += nav(p, "home")
     slides = "".join(f'<figure class="hero-slide{" is-active" if i == 0 else ""}" data-credit="{credit_line(n)}" aria-hidden="{"false" if i == 0 else "true"}">{p.picture(n, ALT[n], sizes="100vw", eager=(i == 0))}</figure>' for i, (n, _, _) in enumerate(SLIDES))
@@ -313,23 +334,25 @@ def page_home():
     cards = "".join(svc_card(p, s) for s in SERVICES)
     tiles = "".join(ind_tile(p, i) for i in INDUSTRIES)
     why = [
-        ("briefcase", "Senior industry experience", "Our consultants have held senior leadership and board-level roles, and several have led the supply chain organisations of major shippers."),
-        ("swap", "Both sides of the table", "Our experts have worked on both the shipper and the carrier side, so we understand what drives the providers you negotiate with."),
-        ("scale", "Technology that fits", "We recommend technology sized to your business goals, and offer our own transport management system, the JJKM TMS."),
-        ("wrench", "Support through implementation", "We don't stop at recommendations. We work with your team, and a Project Champion on your side, until the changes are in place."),
-        ("handshake", "Mergers and acquisitions", "Our network in the 3PL sector gives us access to acquisition-ready targets and to clients who are looking to acquire."),
-        ("shield", "Safety first", "We help make sure operations prevent injuries, accidents, spills, product loss and environmental damage."),
+        ("briefcase", "Senior industry experience", "Our team combines deep operational understanding with strategic and commercial expertise across logistics, distribution, new energy and industrial supply chains."),
+        ("wrench", "From advice to execution", "We work from advisory and transformation through to hands-on 4PL execution, so recommendations become working operations."),
+        ("radar", "Technology-enabled visibility", "Tracking and control tower operations give shipment visibility, exception monitoring and performance dashboards."),
+        ("shield", "Transport safety", "Road and transport safety is a core service: strategy, safety management systems, risk assessment, driver engagement, training and audits."),
+        ("leaf", "Sustainable growth", "We help clients improve efficiency, strengthen resilience and ESG practices, and grow sustainably."),
+        ("pin", "India and the wider Indian Subcontinent", "We support businesses operating in the region, and new entrants seeking to establish, scale or develop operations."),
     ]
-    why_html = "".join(f'<div class="why-item"><span class="ico">{icon(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, t, d in why)
+    why_html = "".join(f'<div class="why-item"><span class="ico">{viz.ico(i, "")}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, t, d in why)
+    chain = "".join(f'<li><span>{n}</span>{viz.ico(k, "fl-ico")}<b>{e(t)}</b></li>' for n, (k, t, _) in enumerate(FOURPL, 1))
+    chain += f'<li class="op-more"><a href="{p.url("4pl-services")}">See the 4PL model {icon("arrow")}</a></li>'
     out += f"""
 <section class="hero" data-slides="7000" aria-labelledby="hero-h">
   <div class="hero-slides">{slides}</div>
   <p class="hero-credit" aria-live="off">{credit_line(SLIDES[0][0])}</p>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <span class="kicker" data-in style="--d:100ms">Supply chain and logistics consulting</span>
-      <h1 class="h-hero" id="hero-h" data-in style="--d:200ms">Logistics and supply chain expertise for Indian industry</h1>
-      <p class="lede" data-in style="--d:350ms">We are an India-based firm run by industry professionals with many years of collective experience in supply chain management. We help companies across sectors streamline and improve their supply chain operations.</p>
+      <span class="kicker" data-in style="--d:100ms">Supply chain consulting and 4PL services</span>
+      <h1 class="h-hero" id="hero-h" data-in style="--d:200ms">{e(HEADLINE)}</h1>
+      <p class="lede" data-in style="--d:350ms">{e(INTRO)}</p>
       <div class="hero-actions" data-in style="--d:500ms">
         <a class="btn btn--primary" href="{p.url('contact-call-us-now')}">Contact us</a>
         <a class="btn btn--ghost" href="{p.url('services')}">View our services</a>
@@ -344,15 +367,15 @@ def page_home():
     <div data-reveal>
       <span class="kicker">About JJKM Ventures</span>
       <h2 class="visually-hidden" id="intro-h">About JJKM Ventures</h2>
-      <p class="intro-statement">With over three decades of supply chain experience, we work across industrial gases, oil and gas, iron and steel, 3PL services, new energy and automotive.</p>
-      <p class="muted">Our consultants have held senior leadership roles, including at board level, and have been recognised nationally and internationally. We design and manage supply chains, solve complex operational problems, and set up logistics functions and distribution networks.</p>
+      <p class="intro-statement">We partner with businesses to design, transform and manage end-to-end supply chains.</p>
+      <p class="muted">{e(ABOUT[1])}</p>
       <p><a class="link" href="{p.url('about-us-supply-chain-optimization-3pl-services')}">More about us</a></p>
     </div>
     <div class="figs" data-stagger="100">
-      <div class="fig"><b data-count="75" data-suffix="+">75+</b><span>Years of combined experience</span></div>
-      <div class="fig"><b data-count="10">10</b><span>Service areas</span></div>
-      <div class="fig"><b data-count="6">6</b><span>Industry sectors</span></div>
-      <div class="fig"><b data-count="4">4</b><span>Stages in every engagement</span></div>
+      <div class="fig"><b data-count="{len(SERVICES)}">{len(SERVICES)}</b><span>Service areas</span></div>
+      <div class="fig"><b data-count="{len(INDUSTRIES)}">{len(INDUSTRIES)}</b><span>Focus industry segments</span></div>
+      <div class="fig"><b data-count="{len(APPROACH)}">{len(APPROACH)}</b><span>Stages in every advisory engagement</span></div>
+      <div class="fig"><b data-count="{len(FOURPL)}">{len(FOURPL)}</b><span>Parts of our 4PL delivery model</span></div>
     </div>
   </div>
 </section>
@@ -360,8 +383,8 @@ def page_home():
 <section class="section section--mist" id="services" aria-labelledby="svc-h">
   <div class="wrap">
     <div class="head" data-reveal>
-      <div><span class="kicker">Services</span><h2 class="h-2xl" id="svc-h">Integrated supply services</h2>
-      <p class="lede">We offer supply chain management services focused on efficiency, cost reduction and strategic expansion in Southeast Asia, particularly India.</p></div>
+      <div><span class="kicker">Services</span><h2 class="h-2xl" id="svc-h">Our capabilities</h2>
+      <p class="lede">{e(CAPABILITIES_INTRO.rstrip(':'))}.</p></div>
       <a class="btn btn--outline" href="{p.url('services')}">All services</a>
     </div>
     <div class="svc-grid svc-grid--10" data-stagger="60">{cards}</div>
@@ -371,48 +394,41 @@ def page_home():
 <section class="section" aria-labelledby="ind-h">
   <div class="wrap">
     <div class="head" data-reveal>
-      <div><span class="kicker">Industries</span><h2 class="h-2xl" id="ind-h">Industries we serve</h2>
-      <p class="lede">We have extensive experience in chemicals, hydrocarbons, renewables, steel and automobiles, and tailor our work to the needs of each sector.</p></div>
+      <div><span class="kicker">Industries</span><h2 class="h-2xl" id="ind-h">Our focus industry segments</h2>
+      <p class="lede">{e(INDUSTRIES_INTRO)}</p></div>
       <a class="btn btn--outline" href="{p.url('industries-collaboration')}">All industries</a>
     </div>
     <div class="ind-mosaic" data-stagger="80">{tiles}</div>
   </div>
 </section>
 
-<section class="section on-navy tms-band" aria-labelledby="tmsb-h">
-  <div class="wrap tms-band-grid">
+<section class="section on-navy op-band" aria-labelledby="opb-h">
+  <div class="wrap op-band-grid">
     <div data-reveal="left">
-      <span class="kicker">Our product</span>
-      <h2 class="h-2xl" id="tmsb-h">JJKM TMS</h2>
-      <p class="lede">Our own transport management system for road transport, covering order intake, planning, live tracking, control tower, proof of delivery and billing.</p>
-      <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap"><a class="btn btn--primary" href="{p.url('transport-management-system')}">See the interactive demo</a><a class="btn btn--ghost" href="{p.url('contact-call-us-now')}?service=transport-management-system">Request a demo</a></p>
+      <span class="kicker">4PL services</span>
+      <h2 class="h-2xl" id="opb-h">How we deliver our 4PL services</h2>
+      <p class="lede">{e(FOURPL_INTRO[1])}</p>
+      <p class="op-rule">{e(FOURPL_PRINCIPLE)}</p>
+      <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap"><a class="btn btn--primary" href="{p.url('4pl-services')}">Our 4PL services</a><a class="btn btn--ghost" href="{p.url('contact-call-us-now')}?service=4pl-services">Discuss your operation</a></p>
     </div>
-    <ol class="tms-chain" data-stagger="90">{''.join(f'<li><span>{i}</span>{tms.ico(m["id"], "fl-ico")}<b>{e(m["name"])}</b></li>' for i, m in enumerate(tms.MODULES, 1))}</ol>
+    <ol class="op-chain" data-stagger="90">{chain}</ol>
   </div>
 </section>
 
-<section class="section section--mist" id="approach" aria-labelledby="ap-h">
-  <div class="wrap">
-    <div class="head" data-reveal>
-      <div><span class="kicker">Our approach</span><h2 class="h-2xl" id="ap-h">A structured approach to every engagement</h2>
-      <p class="lede">It keeps us aligned with your expectations, in regular contact with your team and focused on measurable outcomes throughout the transformation.</p></div>
-    </div>
-    {steps_html()}
-  </div>
-</section>
+{approach_section(p)}
 
 <section class="split on-navy" aria-labelledby="ne-h">
   <figure class="split-media img-reveal">{p.picture('lng-carrier', ALT['lng-carrier'], sizes='(max-width:1100px) 100vw, 50vw')}<figcaption>{credit_line('lng-carrier')}</figcaption></figure>
   <div class="split-body">
-    <span class="kicker" data-reveal>Pioneering green energy</span>
-    <h2 class="h-2xl" id="ne-h" data-reveal style="--d:80ms">Experience in LNG and hydrogen supply chains</h2>
-    <p data-reveal style="--d:160ms;margin-top:1.25rem">Many of our team members have designed and implemented supply chain processes for LNG and hydrogen, in India and internationally. They were among the pioneers who designed, implemented and ran India's first LNG logistics network. Today we are working on infrastructure for LNG and green hydrogen supply chains across India.</p>
+    <span class="kicker" data-reveal>Renewable energy supply chain</span>
+    <h2 class="h-2xl" id="ne-h" data-reveal style="--d:80ms">Supply chains for bioenergy, biofuels, LNG and green hydrogen</h2>
+    <p data-reveal style="--d:160ms;margin-top:1.25rem">We provide supply chain and logistics solutions for emerging energy businesses. Members of our team have designed and implemented supply chain processes for LNG and hydrogen, in India and internationally, and were among the pioneers who designed, implemented and ran India's first LNG logistics network.</p>
     <div class="figures" data-stagger="120">
       <div class="figure"><b class="tnum">5<small>MMTPA</small></b><span>India's green hydrogen production target for 2030</span></div>
       <div class="figure"><b class="tnum">₹17,490<small>crore</small></b><span>Outlay for the SIGHT incentive programme</span></div>
     </div>
     <p class="source">Source: National Green Hydrogen Mission (January 2023) and SIGHT programme (June 2023).</p>
-    <p data-reveal style="margin-top:1.5rem"><a class="btn btn--ghost" href="{p.url('green-energy-hydrogen-supply-chain-india')}">Green hydrogen and LNG</a></p>
+    <p data-reveal style="margin-top:1.5rem"><a class="btn btn--ghost" href="{p.url('renewable-energy-supply-chain')}">Renewable energy supply chain</a></p>
   </div>
 </section>
 
@@ -435,18 +451,45 @@ def page_service(s):
     covers = "".join(f"<li>{e(c)}</li>" for c in s["covers"])
     out += page_hero(p, [("Services", "services"), (s["name"], s["slug"])], s["name"], s["lede"], img=s["img"], kicker=GROUP_NAME[s["group"]])
     out += f"""
-<section class="section">
+<section class="section" aria-labelledby="ov-h">
   <div class="wrap detail">
-    <article class="prose" data-reveal>{render_body(s['body'])}{tms_callout(p) if s['slug'] == 'technology-logistics-optimization' else ''}</article>
+    <article class="prose" data-reveal><h2 id="ov-h">Overview</h2>{render_body(s['intro'])}</article>
     <aside class="aside-card" data-reveal="right" aria-labelledby="cov-h">
-      <h2 id="cov-h">{e(s.get('covers_title', 'What this covers'))}</h2>
+      <h2 id="cov-h">What this covers</h2>
       <ul class="ticks">{covers}</ul>
       <a class="btn btn--primary" href="{p.url('contact-call-us-now')}?service={s['slug']}">Discuss this service</a>
       <div class="contact-mini"><span class="muted">Or contact us directly</span><a href="tel:{SITE['phone_href']}">{SITE['phone']}</a><a href="mailto:{SITE['email']}">{SITE['email']}</a></div>
     </aside>
   </div>
 </section>
-<section class="section section--mist" aria-labelledby="rel-h">
+<section class="section section--mist viz-section" aria-labelledby="vz-h">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="kicker">{e(s['viz_kicker'])}</span><h2 class="h-2xl" id="vz-h">{e(s['viz_title'])}</h2><p class="lede">{e(s['viz_lede'])}</p></div></div>
+    {viz.VIZ[s['viz']]()}
+  </div>
+</section>
+"""
+    if s["includes"]:
+        items = "".join(f'<li><span class="n">{n:02d}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for n, (a, b) in enumerate(s["includes"], 1))
+        cols = " grid-list--3" if len(s["includes"]) % 3 == 0 else ""
+        out += f"""<section class="section" aria-labelledby="inc-h"><div class="wrap">
+  <div class="head" data-reveal><div><span class="kicker">What we do</span><h2 class="h-2xl" id="inc-h">What the service includes</h2></div></div>
+  <ul class="grid-list{cols}" data-stagger="60">{items}</ul>
+</div></section>
+"""
+    if s["process"] == "4pl":
+        out += fourpl_section(p, mist=False, link=False)
+    elif s["process"] == "advisory":
+        out += approach_section(p, mist=True, anchor=False)
+    qs = "".join(f"<li>{e(q)}</li>" for q in s["questions"])
+    oc = "".join(f"<li>{e(o)}</li>" for o in s["outcomes"])
+    out += f"""<section class="section{' section--mist' if s['process'] != 'advisory' else ''}" aria-labelledby="q-h">
+  <div class="wrap qa">
+    <div data-reveal><span class="kicker">Questions we help answer</span><h2 class="h-xl" id="q-h">Where this service helps</h2><ul class="qlist" data-stagger="80">{qs}</ul></div>
+    <div data-reveal="right"><h2 class="h-md qa-h">What we focus on</h2><ul class="chips chips--lg">{oc}</ul></div>
+  </div>
+</section>
+<section class="section{' section--mist' if s['process'] == 'advisory' else ''}" aria-labelledby="rel-h">
   <div class="wrap">
     <div class="head" data-reveal><div><span class="kicker">Related services</span><h2 class="h-xl" id="rel-h">Services that often go together</h2></div><a class="btn btn--outline" href="{p.url('services')}">All services</a></div>
     <div class="svc-grid" data-stagger="80">{''.join(svc_card(p, o) for o in others[:4])}</div>
@@ -508,25 +551,14 @@ def page_industry(ind):
     out += cta(p) + footer(p)
     return write(ind["slug"], out)
 
-def tms_callout(p):
-    return f'''<div class="callout"><h2>JJKM TMS</h2><p>Alongside our advisory work, we offer our own transport management system, covering order intake, planning, tracking, control tower, proof of delivery and billing.</p><p><a class="btn btn--primary" href="{p.url('transport-management-system')}">See the JJKM TMS demo</a></p></div>'''
-
-def page_tms():
-    p = Page("transport-management-system")
-    out = head(p, "JJKM TMS: Transport Management System", "JJKM TMS is the transport management system from JJKM Ventures, covering omni-channel order intake, planning and scheduling, trip and asset tracking, control tower operations, electronic proof of delivery and freight billing.", og_img="control-room") + nav(p, p.slug)
-    out += page_hero(p, [("JJKM TMS", p.slug)], "JJKM TMS", "Our own transport management system for the full cycle of road transport, from the moment an order arrives to the invoice. Orders, plans, trips, exceptions, proof of delivery and billing stay in one place, so everyone works from the same information.", img="control-room", kicker="Transport management system")
-    out += tms.body(p, icon, p.url("contact-call-us-now") + "?service=transport-management-system", p.url("") + "#approach")
-    out += cta(p) + footer(p)
-    return write(p.slug, out)
-
 # ---------------------------------------------------------------- other pages
 def page_services_index():
     p = Page("services")
-    out = head(p, "Supply Chain Consulting Services", "Ten supply chain and logistics consulting services for shippers, transport providers and investors: design, market analysis, M&A, productivity, procurement, site selection, technology and safety.", og_img="port-cranes") + nav(p, "services")
-    out += page_hero(p, [("Services", "services")], "Our services", "Whether you are a shipper, transport provider or investor, we offer a range of services tailored to your needs, issues and opportunities. We offer many of the services customary in logistics and supply chain consulting, but we recognise that every organisation is different.", img="refinery-dusk", kicker="Services")
-    for gk, gname, gdesc in SERVICE_GROUPS:
+    out = head(p, "Supply Chain Consulting and 4PL Services", "Ten services from JJKM Ventures: supply chain consulting, 4PL and 3PL services, renewable energy supply chain, road and transport safety, control tower, ESG, productivity, M&A and market entry.", og_img="port-cranes") + nav(p, "services")
+    out += page_hero(p, [("Services", "services")], "Our services", CAPABILITIES_INTRO.rstrip(":") + ".", img="refinery-dusk", kicker="Services")
+    for n, (gk, gname, gdesc) in enumerate(SERVICE_GROUPS):
         cards = "".join(svc_card(p, s, show_group=False) for s in SERVICES if s["group"] == gk)
-        out += f"""<section class="section{' section--mist' if gk == 'cost' else ''}" aria-labelledby="g-{gk}"><div class="wrap">
+        out += f"""<section class="section{' section--mist' if n % 2 else ''}" aria-labelledby="g-{gk}"><div class="wrap">
           <div class="head" data-reveal><div><h2 class="h-xl" id="g-{gk}">{e(gname)}</h2><p class="lede">{e(gdesc)}</p></div></div>
           <div class="svc-grid" data-stagger="70">{cards}</div></div></section>"""
     out += cta(p) + footer(p)
@@ -534,16 +566,15 @@ def page_services_index():
 
 def page_industries_index():
     p = Page("industries-collaboration")
-    out = head(p, "Industries We Serve", "Supply chain consulting for green hydrogen and LNG, third-party logistics, manufacturing, chemicals, oil and gas, and iron and steel in India.", og_img="port-cranes") + nav(p, "industries-collaboration")
-    out += page_hero(p, [("Industries", "industries-collaboration")], "Industries we serve", "In today's industrial environment, the efficiency of supply chain and logistics functions plays a central role in the success of manufacturing operations. From improving processes and reducing costs to entering new markets and making strategic investments, we support your business objectives.", img="port-cranes", kicker="Industries")
-    out += f"""<section class="section"><div class="wrap"><div class="ind-grid" data-stagger="80">{''.join(ind_tile(p, i, '(max-width:700px) 100vw, 33vw') for i in INDUSTRIES)}</div></div></section>
+    out = head(p, "Our Focus Industry Segments", "Supply chain consulting and 4PL services for industrial gases and cryogenics, oil, gas and chemicals, renewable energy, automotive, iron, steel and metals, manufacturing, and 3PL and logistics service providers.", og_img="port-cranes") + nav(p, "industries-collaboration")
+    out += page_hero(p, [("Industries", "industries-collaboration")], "Our focus industry segments", INDUSTRIES_INTRO, img="port-cranes", kicker="Industries")
+    out += f"""<section class="section"><div class="wrap"><div class="ind-mosaic" data-stagger="80">{''.join(ind_tile(p, i) for i in INDUSTRIES)}</div></div></section>
 <section class="section section--mist" aria-labelledby="ctx-h">
   <div class="wrap detail">
     <div class="prose" data-reveal>
-      <h2 id="ctx-h">Logistics and India's growth</h2>
-      <p>The logistics industry is a critical part of India's economy, moving goods and services across the country. Manufacturing in particular relies on robust logistics, from raw material procurement to finished goods distribution.</p>
-      <p>As the world shifts towards sustainable practices, integrating green energy into logistics and supply chain operations is becoming essential. Renewable energy, better energy efficiency and a smaller carbon footprint bring cost savings, support compliance with new regulations and make the supply chain more resilient.</p>
-      <p>With decades of experience in the manufacturing sector, our consultants bring deep market insight to every project, so that our analysis and solutions are practical and suited to the demands of the manufacturing supply chain.</p>
+      <h2 id="ctx-h">Across asset-intensive, distribution-led and emerging industries</h2>
+      <p>{e(ABOUT[1])}</p>
+      <p>Whatever the sector, we bring the same mix of strategic advisory, operational execution and specialist industry expertise, from consulting and transformation to hands-on 4PL operations and road and transport safety.</p>
     </div>
     <aside class="aside-card" data-reveal="right"><h2>Discuss your sector</h2><p class="muted small" style="margin:0">Tell us about your operations and the challenges you face.</p><a class="btn btn--primary" href="{p.url('contact-call-us-now')}">Contact us</a></aside>
   </div>
@@ -553,32 +584,36 @@ def page_industries_index():
 
 def page_about():
     p = Page("about-us-supply-chain-optimization-3pl-services")
-    out = head(p, "About Us: Supply Chain Optimisation and 3PL Services", "JJKM Ventures LLP is a Kolkata-based supply chain consultancy with over 75 years of combined experience across industrial gases, oil and gas, steel, 3PL, new energy and automotive.", og_img="kolkata-victoria") + nav(p, p.slug)
-    out += page_hero(p, [("About us", p.slug)], "About JJKM Ventures", "Welcome to JJKM Ventures LLP. With over three decades of supply chain experience and industry-specific expertise, we work across industrial gases, oil and gas, iron and steel, 3PL services, new energy and automotive.", img="kolkata-victoria", kicker="About us")
-    sectors = ["Industrial gases", "Oil and gas", "Iron and steel", "Chemicals", "Third-party logistics", "LNG and green hydrogen", "Automotive", "Bioethanol"]
+    out = head(p, "About Us: Supply Chain Consulting and 4PL Services", ABOUT[0], og_img="kolkata-victoria") + nav(p, p.slug)
+    out += page_hero(p, [("About us", p.slug)], "About JJKM Ventures", "An India-based supply chain consulting and 4PL services firm, bringing together senior industry experience and practical execution capabilities.", img="kolkata-victoria", kicker="About us")
+    caps = "".join(f'<li><a href="{p.url(slug)}"><span class="n">{n:02d}</span><b>{e(name)}</b>{icon("arrow")}</a></li>' for n, (name, slug) in enumerate(CAPABILITIES, 1))
+    inds = "".join(f'<li><a class="link" href="{p.url(i["slug"])}">{e(i["name"])}</a></li>' for i in INDUSTRIES)
+    strip = "".join(f"<li>{e(c)}</li>" for c in CAPABILITY_STRIP)
     out += f"""
 <section class="section">
   <div class="wrap detail">
     <div class="prose" data-reveal>
-      <h2>Who we are</h2>
-      <p>Our consultants have a wealth of experience in supply chain management. They have earned national and international recognition and served in senior leadership roles, including board-level positions. We design and manage supply chains, address complex challenges, and set up logistics functions and distribution networks.</p>
-      <p>We have been early adopters of automation and digitisation in supply chain management, using technology to streamline operations, improve visibility and raise productivity. Our expertise extends to mergers and acquisitions, with comprehensive due diligence and integration support. We also work on sustainable projects, including bioethanol and green hydrogen units.</p>
-      <p class="pull">We help new entrants establish their business in India, and help existing companies grow through mergers and acquisitions, drawing on industry insight and a wide network of service providers.</p>
-      <h2>Our team in new energy</h2>
-      <p>Many of our team members have been at the forefront of designing and implementing supply chain processes for LNG and hydrogen, both in India and internationally. Individually, they were among the pioneers who designed, implemented and executed India's first LNG logistics network.</p>
+      <h2>About us</h2>
+      {''.join(f'<p>{e(x)}</p>' for x in ABOUT)}
+      <p class="pull">From advisory and transformation to hands-on 4PL execution.</p>
     </div>
     <aside class="aside-card" data-reveal="right">
-      <h2>Sectors we have worked in</h2>
-      <ul class="ticks">{''.join(f'<li>{e(s)}</li>' for s in sectors)}</ul>
+      <h2>Our focus industry segments</h2>
+      <ul class="ticks">{inds}</ul>
       <a class="btn btn--primary" href="{p.url('contact-call-us-now')}">Contact us</a>
     </aside>
   </div>
 </section>
-<section class="section section--mist" id="approach" aria-labelledby="ap-h">
+<section class="section section--mist" aria-labelledby="cap-h">
   <div class="wrap">
-    <div class="head" data-reveal><div><span class="kicker">Our approach</span><h2 class="h-2xl" id="ap-h">How we deliver advisory work</h2><p class="lede">Our approach is structured and thorough, so that we meet our clients' needs at every stage.</p></div></div>
-    {steps_html()}
+    <div class="head" data-reveal><div><span class="kicker">Our capabilities</span><h2 class="h-2xl" id="cap-h">What we bring</h2><p class="lede">{e(CAPABILITIES_INTRO)}</p></div></div>
+    <ul class="caps" data-stagger="50">{caps}</ul>
   </div>
+</section>
+{approach_section(p, mist=False)}
+{fourpl_section(p, mist=True)}
+<section class="cap-strip on-navy" aria-label="Capabilities">
+  <div class="cap-track"><ul>{strip}</ul><ul aria-hidden="true">{strip}</ul></div>
 </section>
 """
     out += cta(p) + footer(p)
@@ -607,8 +642,8 @@ def page_contact():
     p = Page("contact-call-us-now")
     out = head(p, "Contact Us", "Contact JJKM Ventures in Kolkata. Call +91 97487 32676 or email jjkmventures@gmail.com.", og_img="kolkata-skyline") + nav(p, p.slug)
     out += page_hero(p, [("Contact us", p.slug)], "Contact us", "Fill out the form with your details and we will get in touch to understand your specific needs. You can also call or email us directly.", img="kolkata-skyline", kicker="Contact")
-    svc_opts = '<option value="JJKM TMS (transport management system)" data-slug="transport-management-system">JJKM TMS (transport management system)</option>' + "".join(f'<option value="{e(s["name"])}" data-slug="{s["slug"]}">{e(s["name"])}</option>' for s in SERVICES)
-    ind_opts = "".join(f'<option value="{e(i["name"])}" data-slug="{i["slug"]}">{e(i["name"])}</option>' for i in INDUSTRIES) + "<option>Automotive</option><option>Other</option>"
+    svc_opts = "".join(f'<option value="{e(s["name"])}" data-slug="{s["slug"]}">{e(s["name"])}</option>' for s in SERVICES)
+    ind_opts = "".join(f'<option value="{e(i["name"])}" data-slug="{i["slug"]}">{e(i["name"])}</option>' for i in INDUSTRIES) + "<option>Other</option>"
     out += f"""<section class="section"><div class="wrap contact-grid">
   <div class="office" data-reveal="left">
     <h2 class="h-xl" style="margin-bottom:1.5rem;color:var(--navy-900)">JJKM Ventures LLP</h2>
@@ -616,7 +651,7 @@ def page_contact():
       <div><dt>Phone</dt><dd><a href="tel:{SITE['phone_href']}">{SITE['phone']}</a></dd></div>
       <div><dt>Email</dt><dd><a href="mailto:{SITE['email']}">{SITE['email']}</a><br><a href="mailto:{SITE['email_2']}">{SITE['email_2']}</a></dd></div>
       <div><dt>Office</dt><dd>Kolkata<span>West Bengal, India</span></dd></div>
-      <div><dt>Region</dt><dd>India and Southeast Asia</dd></div>
+      <div><dt>Region</dt><dd>{SITE['region']}</dd></div>
     </dl>
   </div>
   <form class="form" data-contact-form novalidate data-reveal>
@@ -696,6 +731,17 @@ def page_404():
     out = re.sub(r'(href|src)="(?!/|https?:|mailto:|tel:|#|data:)(\.\/)?', rf'\1="{SITE_PATH}', out)
     return write("404", out)
 
+def redirect(old, new):
+    """Static redirect for a retired URL (GitHub Pages has no server-side redirects)."""
+    p = Page(old)
+    to = p.url(new)
+    return write(old, f"""<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8"><title>Page moved | JJKM Ventures</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{SITE['domain']}/{new}/"><link rel="icon" href="{p.asset('img/favicon-32.png')}">
+<meta http-equiv="refresh" content="0; url={to}"></head>
+<body><p>This page has moved to <a href="{to}">{SITE['domain']}/{new}/</a>.</p></body></html>
+""")
+
 def sitemap(paths):
     urls = "".join(f"<url><loc>{SITE['domain']}/{s + '/' if s else ''}</loc></url>" for s in paths)
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf8").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
@@ -706,8 +752,9 @@ if __name__ == "__main__":
              page_legal("privacy-policy", "Privacy policy", "How JJKM Ventures LLP collects, uses and protects personal data."),
              page_legal("terms-and-conditions", "Terms and conditions", "Terms and conditions for using the JJKM Ventures LLP website."),
              *([] if ARTIFACT else [page_404()])]
-    built += [page_service(s) for s in SERVICES] + [page_industry(i) for i in INDUSTRIES] + [page_tms()]
+    built += [page_service(s) for s in SERVICES] + [page_industry(i) for i in INDUSTRIES]
+    moved = [redirect(o, n) for o, n in REDIRECTS.items()]
     built.append(page_credits())
     if not ARTIFACT: sitemap([""] + ["about-us-supply-chain-optimization-3pl-services", "services", "industries-collaboration", "faq-supply-chain-management", "contact-call-us-now"]
-            + [s["slug"] for s in SERVICES] + [i["slug"] for i in INDUSTRIES] + ["transport-management-system", "privacy-policy", "terms-and-conditions", "credits"])
-    print(f"Built {len(built)} pages into {OUT}")
+            + [s["slug"] for s in SERVICES] + [i["slug"] for i in INDUSTRIES] + ["privacy-policy", "terms-and-conditions", "credits"])
+    print(f"Built {len(built)} pages and {len(moved)} redirects into {OUT}")

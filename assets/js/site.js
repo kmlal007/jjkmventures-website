@@ -67,7 +67,7 @@
   }
 
   /* ---------- one observer drives every scroll reveal ---------- */
-  var targets = document.querySelectorAll("[data-reveal], .img-reveal, .steps, [data-count]");
+  var targets = document.querySelectorAll("[data-reveal], .img-reveal, .steps, .viz, [data-count]");
   if (canObserve && !reduce) {
     /* a clip-path'd element never reports as intersecting, so clipped reveals watch their parent */
     var proxy = new Map();
