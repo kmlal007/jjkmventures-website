@@ -21,7 +21,8 @@ SITE = {
 HEADLINE = "Integrated supply chain consulting, 4PL services and transport safety"
 INTRO = ("We help businesses design, transform and manage supply chains through a combination of senior industry expertise, "
          "technology-enabled visibility and hands-on operational execution. From strategic consulting and 3PL/4PL services to "
-         "road and transport safety, JJKM partners with clients to improve efficiency, strengthen resilience and enable sustainable growth.")
+         "industry, road and transport safety. JJKM partners with clients to improve efficiency, strengthen resilience and enhance "
+         "safety and enable sustainable growth.")
 ABOUT = [
     "JJKM Ventures LLP is an India-based supply chain consulting and 4PL services firm, bringing together senior industry experience "
     "and practical execution capabilities. We partner with businesses to design, transform and manage end-to-end supply chains, "
