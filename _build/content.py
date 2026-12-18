@@ -18,11 +18,15 @@ SITE = {
 }
 
 # ---------------------------------------------------------------- positioning (client proposal)
-HEADLINE = "Integrated supply chain consulting, 4PL services and transport safety"
-INTRO = ("We help businesses design, transform and manage supply chains through a combination of senior industry expertise, "
-         "technology-enabled visibility and hands-on operational execution. From strategic consulting and 3PL/4PL services to "
-         "industry, road and transport safety. JJKM partners with clients to improve efficiency, strengthen resilience and enhance "
-         "safety and enable sustainable growth.")
+HEADLINE = "Supply chain consulting, 4PL solutions and transport safety partner"
+# Client hero copy 2026-12-17: one paragraph each.
+INTRO = [
+    "JJKM partners with businesses to design, transform and manage integrated supply chain operations. Combining deep industry "
+    "experience with strategic consulting, technology-enabled 4PL solutions and hands-on operational expertise, we help organisations "
+    "improve efficiency, build resilient supply chains and strengthen road and transport safety.",
+    "From supply chain strategy and 3PL/4PL solutions to end-to-end transport safety management, we deliver practical, sustainable "
+    "solutions that create measurable business value.",
+]
 ABOUT = [
     "JJKM Ventures LLP is an India-based supply chain consulting and 4PL services firm, bringing together senior industry experience "
     "and practical execution capabilities. We partner with businesses to design, transform and manage end-to-end supply chains, "
@@ -31,6 +35,22 @@ ABOUT = [
     "and industrial supply chains. From advisory and transformation to hands-on 4PL execution, we help clients build resilient, efficient, "
     "visible and scalable operations across India and the wider Indian Subcontinent, the Middle East and South East Asia.",
 ]
+# About page body (client copy 2026-12-17, first entered by hand into the built page): lead, expertise, regional reach.
+ABOUT_PAGE = [
+    "JJKM Ventures LLP is an India-based supply chain consulting and 4PL solutions firm, bringing together extensive senior industry "
+    "experience, strategic insights and hands-on execution capabilities. We partner with businesses to design, transform and manage "
+    "end-to-end supply chains, enhance operational performance and build safer, more resilient and sustainable operations.",
+    "Our expertise spans a diverse range of industries, from established manufacturing and service sectors to emerging energy and "
+    "next-generation businesses. Combining deep operational understanding with strategic and commercial acumen, we deliver integrated "
+    "solutions across logistics, distribution, supply chain transformation and road and transport safety. We go beyond advisory, "
+    "translating strategy into action through technology-enabled 4PL solutions, operational execution and continuous measurement and "
+    "improvement of safety performance.",
+    "With a strong understanding of regional markets and industry dynamics, we support businesses across India, the wider Indian "
+    "Subcontinent, the Middle East and South East Asia, helping them improve efficiency, strengthen resilience, manage risk and "
+    "achieve sustainable growth.",
+]
+# Home intro section under the hero: who JJKM is (the hero already says what it does), then the team paragraph.
+HOME_INTRO = (ABOUT[0].split(". ")[0] + ".", ABOUT[1])
 CAPABILITIES_INTRO = "We bring together strategic advisory, operational execution and specialist industry expertise across the following areas:"
 # (name, link slug or None)
 CAPABILITIES = [
@@ -51,15 +71,63 @@ CAPABILITY_STRIP = ["4PL services", "3PL services", "Renewable energy supply cha
                     "Road and transport safety", "Control tower", "M&A and due diligence"]
 INDUSTRIES_INTRO = "Our experience and capabilities are relevant across asset-intensive, distribution-led and emerging industries."
 
-# ---------------------------------------------------------------- team (placeholders until the client sends names, bios and photos)
-# To fill in: set name, role and bio, and set photo to a file name in assets/img/team/ (for example "partner-1.jpg").
+# About page "Our focus industry segments" card (client list 2026-12-18; segments without their own page link to the nearest one).
+# The 7 INDUSTRIES below still drive the industry pages, home tiles and the "7 focus industry segments" figure.
+ABOUT_SEGMENTS = [
+    ("Industrial Gases and Cryogenic Logistics", "industrial-gases-cryogenic-logistics"),
+    ("Oil, Gas and Chemicals", "oil-and-gas-supply-chain-management"),
+    ("Renewable and New Energy", "green-energy-hydrogen-supply-chain-india"),
+    ("Automotive and Mobility", "automotive-supply-chain"),
+    ("Iron, Steel and Metals", "iron-and-steel-industry-logistic-solutions"),
+    ("Manufacturing, FMCG and Consumer Goods", "supply-chain-management"),
+    ("Infrastructure, Engineering and Project Logistics", "supply-chain-management"),
+    ("Agriculture, Food and Retail Supply Chains", "supply-chain-management"),
+    ("3PL, 4PL and Logistics Service Providers", "the-third-party-e-commerce-logistics"),
+    ("E-commerce and Distribution", "the-third-party-e-commerce-logistics"),
+]
+
+# ---------------------------------------------------------------- team (client copy 2026-12-18)
+# photo: a file name in assets/img/team/ (for example "ranabir.jpg"); None shows the person's initials instead.
+TEAM_INTRO = (
+    "Experienced Leadership. Collective Expertise. Practical Execution.",
+    "JJKM is led by two seasoned industry professionals, Ranabir Chatterjee and Angshuman Seal, bringing together decades of "
+    "complementary experience across supply chain management, logistics, industrial operations, business transformation and "
+    "transport safety. They are supported by a wider network of experienced industry professionals who contribute specialised "
+    "knowledge, functional expertise and execution capabilities to the venture.",
+)
+# Shown after the founder cards (client copy 2026-12-18): heading, then two paragraphs.
+TEAM_COLLECTIVE = (
+    "The Strength of Our Collective Team",
+    "Beyond its core leadership, JJKM draws upon a wider group of senior industry professionals and domain specialists with experience "
+    "across manufacturing, industrial gases, oil and gas, chemicals, automotive, metals, logistics, infrastructure and emerging energy "
+    "sectors. This collective expertise enables us to bring together the right capabilities for each engagement, combining strategic "
+    "perspectives, technical knowledge and operational experience.",
+    "Our strength lies in the ability to translate industry knowledge into practical business solutions, working alongside clients "
+    "from strategy and transformation through implementation and continuous performance improvement.",
+)
 TEAM = [
-    {"name": "Partner name", "role": "Partner", "photo": None,
-     "bio": "A short profile will appear here: background, industries worked in, leadership roles held and areas of expertise."},
-    {"name": "Partner name", "role": "Partner", "photo": None,
-     "bio": "A short profile will appear here: background, industries worked in, leadership roles held and areas of expertise."},
-    {"name": "Partner name", "role": "Partner", "photo": None,
-     "bio": "A short profile will appear here: background, industries worked in, leadership roles held and areas of expertise."},
+    {"name": "Ranabir Chatterjee", "role": "Founder", "photo": None, "bio": [
+        "With over three decades of leadership experience, Ranabir has worked with leading organisations including Colgate-Palmolive, "
+        "Sembcorp Group, Reliance Industries, Linde plc and eTrans Solutions. He has held senior leadership positions spanning logistics, "
+        "supply chain management, business operations, customer service, SHEQ and P&L management across India, South Asia and Southeast "
+        "Asia. During his tenure at Linde, he led regional operations across multiple countries, served on the boards of two group "
+        "subsidiaries and drove several strategic initiatives in supply chain transformation, operational excellence, sustainability and "
+        "road and transport safety.",
+        "His experience encompasses building and transforming logistics businesses, establishing 3PL operations, developing integrated "
+        "retail supply chains, business restructuring, commercial management and implementing technology-enabled operating models. He "
+        "brings a strong strategic and commercial perspective, combined with hands-on experience in managing large-scale and complex "
+        "operations.",
+    ]},
+    {"name": "Angshuman Seal", "role": "Cryogenic & Supply Chain Operations Leader", "photo": None, "bio": [
+        "A qualified Chemical Engineer with extensive experience in industrial and cryogenic operations, Angshuman brings deep technical "
+        "and operational expertise to JJKM. He spent 25 years with Linde India (formerly BOC India), following earlier assignments with "
+        "Sanderson Industries, Durgapur Projects and Allied Resins & Chemicals.",
+        "His experience spans cryogenic plant operations, industrial gas distribution, liquid and cylinder logistics, fleet and transport "
+        "management, logistics planning, transport safety, customer service and operational optimisation. He has also been closely "
+        "involved in digitisation, process automation, analytics and productivity improvement initiatives. His strong understanding of "
+        "both manufacturing processes and downstream supply chain operations brings valuable technical depth and practical execution "
+        "capability to JJKM.",
+    ]},
 ]
 
 # ---------------------------------------------------------------- how we deliver (client proposal)
@@ -85,7 +153,72 @@ FOURPL = [
     ("doc", "Documentation, POD validation and ePOD transfer", "Manage delivery documentation, validate proof of delivery (POD) and electronically transmit validated POD/ePOD information to the client's system for the client's invoicing process."),
     ("stock", "Inventory and stock reconciliation", "Coordinate stock movement records and reconcile inventory or delivery information, wherever applicable to the agreed scope."),
     ("chart", "Performance and continuous improvement", "Monitor agreed KPIs, identify operational gaps, manage corrective actions and drive improvements in cost, service, productivity and safety."),
+    # optional 4th item: slug of a page the card links to
+    ("screen", "Technology & Digital Enablement", "An integrated, AI-enabled Transport Management System (TMS) connecting planning, order management, transportation and delivery confirmation on a single digital platform.", "technology-digital-enablement"),
 ]
+# Road and transport safety approach page (from the client's deck "JJKM- Approach Road Transport Safety.pptx", 2026-12-18).
+SAFETY = {
+    "slug": "road-transport-safety-approach",
+    "name": "Our Approach to Road & Transport Safety",
+    "menu": "Our safety approach",
+    "tagline": "From safety assessment to measurable performance improvement.",
+    "approach_title": "A structured, end-to-end safety approach",
+    "approach_intro": "We work with clients to assess, manage, monitor and continuously improve transport safety across own and contracted fleets.",
+    # (stage, headline, text): a sequence, shown as numbered steps
+    "stages": [
+        ("Assess", "Establish the baseline", "Review fleet operations, driver competency, contractor controls, incidents, journey risks and compliance."),
+        ("Design", "Build the safety framework", "Strengthen the Transport Safety Management System, governance, accountability, procedures and risk controls."),
+        ("Engage", "Driver Training & Simulator-Based Learning", "Driver induction, defensive driving and competency assessment, supported by simulator-based training using scenarios drawn from the client's recurring incidents and near misses."),
+        ("Monitor", "Use technology and oversight", "Apply telematics, tracking, in-cab monitoring and alerts to identify risk and support timely intervention."),
+        ("Improve", "Measure and act", "Review performance, investigate incidents, close corrective actions and drive continuous improvement."),
+    ],
+    "measure_title": "Measure what matters",
+    "measure_intro": "A balanced scorecard combines preventive indicators with actual safety outcomes.",
+    "leading": ("Leading indicators", "Prevention", ["Driver training and competency", "Speeding, fatigue and distraction", "Vehicle fitness and maintenance",
+                                                     "Journey-plan compliance", "Contractor audits", "Near-miss reporting and action closure"]),
+    "lagging": ("Lagging indicators", "Outcomes", ["Recordable incidents", "Major incidents", "Incident frequency and severity",
+                                                  "Vehicle damage and loss events", "Trends by route, fleet, driver and operating location"]),
+    "rhythm_title": "Performance is reviewed through a regular management rhythm",
+    "rhythm": [("Baseline", "Understand current risk"), ("Targets", "Set measurable goals"), ("Reviews", "Track trends & gaps"), ("Actions", "Assign ownership & close gaps")],
+    "tech_title": "Technology-enabled safety management",
+    "tech_intro": "Digital tools strengthen visibility, identify risk patterns and help focus interventions where they matter most.",
+    "tech": [
+        ("radar", "Driver behaviour monitoring", "Identify speeding, harsh braking, distraction and fatigue indicators."),
+        ("route", "Fleet & journey visibility", "Monitor vehicle status, route adherence and journey exceptions."),
+        ("chart", "Risk profiling & analytics", "Use performance data to identify higher-risk drivers, routes and operating patterns."),
+        ("wrench", "Targeted interventions", "Translate alerts and insights into coaching, corrective action and management review."),
+    ],
+    "simulator": ("Scenario-based simulator training", "Recreate situations based on the client's recurring incidents and near misses, helping drivers practise safer decisions and responses in a controlled environment."),
+    "tech_note": "Technology is most effective when supported by clear processes, accountable ownership and consistent field-level engagement.",
+    "cycle_title": "A continuous cycle of safety improvement",
+    "cycle_intro": "Our objective is to move beyond compliance and embed a proactive, measurable and sustainable safety culture.",
+    "cycle": [("Measure", "Establish baseline & KPIs"), ("Manage", "Set standards & accountability"), ("Monitor", "Track behaviour & performance"), ("Improve", "Intervene, learn & strengthen")],
+    "outcomes": ["Safer drivers", "Better-controlled fleets", "Reduced exposure to risk", "Stronger operational accountability"],
+}
+# Technology page (client copy 2026-12-18). modules: (icon, name, text), in execution order from planning to performance.
+TECH = {
+    "slug": "technology-digital-enablement",
+    "name": "Technology & Digital Enablement",
+    "tagline": "Intelligent Technology. Connected Operations. End-to-End Visibility.",
+    "intro": "Technology is at the core of our 4PL operating model. JJKM leverages an integrated, AI-enabled Transport Management System "
+             "(TMS) to manage and optimise the entire supply chain execution cycle, connecting planning, order management, transportation "
+             "and delivery confirmation on a single digital platform.",
+    "modules_intro": "Our technology-enabled platform supports:",
+    "modules": [
+        ("stock", "S&OP and Demand Planning", "Supporting demand and supply alignment, capacity planning and operational forecasting."),
+        ("order", "Order Management", "Digital order capture, validation and processing, with integration into client systems."),
+        ("route", "Planning & Scheduling", "Intelligent load planning, vehicle allocation, route optimisation and dispatch scheduling."),
+        ("truck", "Fleet & Transport Management", "Transporter coordination, vehicle deployment, utilisation and capacity management."),
+        ("radar", "Real-time Tracking & Monitoring", "Shipment visibility, vehicle tracking, milestone monitoring, exception alerts and control tower operations."),
+        ("doc", "Digital Documentation & ePOD", "Electronic proof of delivery collection, validation and seamless transfer of delivery information to the client's ERP or invoicing system."),
+        ("chart", "Analytics & Performance Management", "AI-enabled insights, operational dashboards, KPI monitoring, predictive analysis and continuous performance improvement."),
+    ],
+    "outcome": "By integrating people, processes and technology, we create a connected and transparent operating environment that improves "
+               "decision-making, enhances asset utilisation, reduces operational inefficiencies and strengthens service reliability and "
+               "transport safety.",
+    "integration": "Our approach is designed to integrate with existing client ERP and business systems, enabling seamless information flow "
+                   "and end-to-end operational visibility.",
+}
 FOURPL_PRINCIPLE = ("JJKM's 4PL role is focused on integrated management, coordination, execution and control. JJKM does not undertake "
                     "client invoicing under this model; validated POD/ePOD records are transmitted electronically to the client's system "
                     "to support the client's invoicing.")

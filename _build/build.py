@@ -4,8 +4,9 @@ Usage:  python website/_build/build.py
 Writes every page into website/ as <slug>/index.html, keeping the original site's URLs."""
 import html, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
-from content import (SITE, SERVICE_GROUPS, SERVICES, INDUSTRIES, APPROACH, APPROACH_INTRO, FAQ, FAQ_TOPICS, HEADLINE, INTRO, ABOUT,
-                     CAPABILITIES, CAPABILITIES_INTRO, CAPABILITY_STRIP, INDUSTRIES_INTRO, FOURPL, FOURPL_INTRO, FOURPL_PRINCIPLE, REDIRECTS, TEAM)
+from content import (SITE, SERVICE_GROUPS, SERVICES, INDUSTRIES, APPROACH, APPROACH_INTRO, FAQ, FAQ_TOPICS, HEADLINE, INTRO, HOME_INTRO, ABOUT, ABOUT_PAGE,
+                     CAPABILITIES, CAPABILITIES_INTRO, CAPABILITY_STRIP, INDUSTRIES_INTRO, FOURPL, FOURPL_INTRO, FOURPL_PRINCIPLE, REDIRECTS, TEAM,
+                     TEAM_INTRO, TEAM_COLLECTIVE, ABOUT_SEGMENTS, TECH, SAFETY)
 import viz
 import tms
 
@@ -147,12 +148,17 @@ def head(p, title, desc, og_img="port-cranes", extra="", body_cls=""):
 <a class="skip-link" href="#main">Skip to content</a>
 """
 
+SUBPAGES = {"4pl-services": [(TECH["slug"], TECH["name"])], "safety-supply-chain-management": [(SAFETY["slug"], SAFETY["menu"])]}
+
 def nav(p, current):
     cur = lambda k: ' aria-current="page"' if k == current else ""
     is_cur = lambda keys: " is-current" if current in keys else ""
     cols = ""
     for gk, gname, _ in SERVICE_GROUPS:
-        lis = "".join(f'<li><a href="{p.url(s["slug"])}"{cur(s["slug"])}>{e(s["name"])}</a></li>' for s in SERVICES if s["group"] == gk)
+        lis = "".join(f'<li><a href="{p.url(s["slug"])}"{cur(s["slug"])}>{e(s["name"])}</a></li>'
+                      # pages that belong to a service sit right under it (not counted as service areas)
+                      + "".join(f'<li><a href="{p.url(slug)}"{cur(slug)}>{e(label)}</a></li>' for slug, label in SUBPAGES.get(s["slug"], []))
+                      for s in SERVICES if s["group"] == gk)
         cols += f"<div><h3>{e(gname)}</h3><ul>{lis}</ul></div>"
     ind = "".join(f'<li><a href="{p.url(i["slug"])}"{cur(i["slug"])}>{e(i["name"])}<small>{e(i["short"])}</small></a></li>' for i in INDUSTRIES)
     return f"""<header class="site-header">
@@ -162,7 +168,7 @@ def nav(p, current):
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul>
         <li class="nav-item"><a class="nav-link" href="{p.url('about-us-supply-chain-optimization-3pl-services')}"{cur('about-us-supply-chain-optimization-3pl-services')}>About us</a></li>
-        <li class="nav-item{is_cur(['services'] + [s['slug'] for s in SERVICES])}" data-dropdown>
+        <li class="nav-item{is_cur(['services', TECH['slug'], SAFETY['slug']] + [s['slug'] for s in SERVICES])}" data-dropdown>
           <button class="nav-link" type="button" aria-expanded="false" aria-controls="mega-svc">Services {icon('chev', 'chev')}</button>
           <div class="mega" id="mega-svc">{cols}<div class="mega-foot"><span class="muted">Ten service areas</span><a class="link" href="{p.url('services')}">View all services</a></div></div>
         </li>
@@ -303,7 +309,7 @@ def fourpl_section(p, mist=False, link=True):
   <div class="wrap">
     <div class="head" data-reveal><div><span class="kicker">4PL delivery model</span><h2 class="h-2xl" id="m4-h">How we deliver our 4PL services</h2>
     <p class="lede">{e(FOURPL_INTRO[0])}</p></div></div>
-    {viz.model(FOURPL, FOURPL_PRINCIPLE, p.url('4pl-services') if link else None)}
+    {viz.model([(*x[:3], p.url(x[3]) if len(x) > 3 else None) for x in FOURPL], FOURPL_PRINCIPLE, p.url('4pl-services') if link else None)}
   </div>
 </section>
 """
@@ -341,7 +347,7 @@ def page_home():
         ("pin", "India and the wider Indian Subcontinent, the Middle East and South East Asia", "We support businesses operating in these regions, and new entrants seeking to establish, scale or develop operations."),
     ]
     why_html = "".join(f'<div class="why-item"><span class="ico">{viz.ico(i, "")}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, t, d in why)
-    chain = "".join(f'<li><span>{n}</span>{viz.ico(k, "fl-ico")}<b>{e(t)}</b></li>' for n, (k, t, _) in enumerate(FOURPL, 1))
+    chain = "".join(f'<li><span>{n}</span>{viz.ico(k, "fl-ico")}<b>{e(t)}</b></li>' for n, (k, t, *_) in enumerate(FOURPL, 1))
     chain += f'<li class="op-more"><a href="{p.url("4pl-services")}">See the 4PL model {icon("arrow")}</a></li>'
     out += f"""
 <section class="hero" data-slides="7000" aria-labelledby="hero-h">
@@ -349,9 +355,8 @@ def page_home():
   <p class="hero-credit" aria-live="off">{credit_line(SLIDES[0][0])}</p>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <span class="kicker" data-in style="--d:100ms">Supply chain consulting and 4PL services</span>
       <h1 class="h-hero" id="hero-h" data-in style="--d:200ms">{e(HEADLINE)}</h1>
-      <p class="lede" data-in style="--d:350ms">{e(INTRO)}</p>
+      <div class="hero-text" data-in style="--d:350ms">{"".join(f'<p class="lede">{e(t)}</p>' for t in INTRO)}</div>
       <div class="hero-actions" data-in style="--d:500ms">
         <a class="btn btn--primary" href="{p.url('contact-call-us-now')}">Contact us</a>
         <a class="btn btn--ghost" href="{p.url('services')}">View our services</a>
@@ -363,11 +368,13 @@ def page_home():
 
 <section class="section" aria-labelledby="intro-h">
   <div class="wrap intro">
-    <div data-reveal>
+    <div class="intro-head" data-reveal>
       <span class="kicker">About JJKM Ventures</span>
       <h2 class="visually-hidden" id="intro-h">About JJKM Ventures</h2>
-      <p class="intro-statement">We partner with businesses to design, transform and manage end-to-end supply chains.</p>
-      <p class="muted">{e(ABOUT[1])}</p>
+      <p class="intro-statement">{e(HOME_INTRO[0])}</p>
+    </div>
+    <div data-reveal>
+      <p class="muted">{e(HOME_INTRO[1])}</p>
       <p><a class="link" href="{p.url('about-us-supply-chain-optimization-3pl-services')}">More about us</a></p>
     </div>
     <div class="figs" data-stagger="100">
@@ -453,6 +460,97 @@ def page_tms():
     out += cta(p) + footer(p)
     return write(p.slug, out)
 
+def safety_callout(p):
+    stages = ", ".join(x[0].lower() for x in SAFETY["stages"][:-1]) + " and " + SAFETY["stages"][-1][0].lower()
+    return (f'<div class="callout"><h2>Our approach to road and transport safety</h2><p>{e(SAFETY["tagline"])} We {stages}, '
+            f'and track progress on a balanced scorecard of leading and lagging indicators.</p>'
+            f'<p><a class="btn btn--primary" href="{p.url(SAFETY["slug"])}">See our safety approach</a></p></div>')
+
+def page_safety():
+    t = SAFETY
+    p = Page(t["slug"])
+    out = head(p, "Our Approach to Road and Transport Safety", t["approach_intro"], og_img="highway-india") + nav(p, t["slug"])
+    out += page_hero(p, [("Services", "services"), ("Road and transport safety", "safety-supply-chain-management"), ("Our approach", t["slug"])],
+                     t["name"], t["tagline"], img="highway-india", kicker="Road and transport safety")
+    steps = "".join(f"""<li class="step" data-reveal style="--d:{(n-1)*140}ms"><span class="step-num" style="--d:{300 + (n-1)*300}ms">{n:02d}</span>
+          <h3>{e(stage)}</h3><span class="when">{e(head_)}</span><p class="step-text">{e(text)}</p></li>""" for n, (stage, head_, text) in enumerate(t["stages"], 1))
+    def score(card, cls):
+        name, tag, items = card
+        return f'<div class="score {cls}"><h3>{e(name)}</h3><span class="score-tag">{e(tag)}</span><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in items)}</ul></div>'
+    rhythm = "".join(f"<li><b>{e(a)}</b><span>{e(b)}</span></li>" for a, b in t["rhythm"])
+    tech = "".join(f"<li>{viz.ico(k)}<h3>{e(name)}</h3><p>{e(d)}</p></li>" for k, name, d in t["tech"])
+    tech += f'<li class="md-rule md-wide">{viz.ico("screen")}<h3>{e(t["simulator"][0])}</h3><p>{e(t["simulator"][1])}</p></li>'
+    cycle = "".join(f"<li><span>{n:02d}</span><b>{e(a)}</b><small>{e(b)}</small></li>" for n, (a, b) in enumerate(t["cycle"], 1))
+    outcomes = "".join(f"<li>{e(x)}</li>" for x in t["outcomes"])
+    out += f"""
+<section class="section" aria-labelledby="sa-h">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="kicker">Our approach</span><h2 class="h-2xl" id="sa-h">{e(t['approach_title'])}</h2><p class="lede">{e(t['approach_intro'])}</p></div></div>
+    <ol class="steps steps--5"><span class="track" aria-hidden="true"></span>{steps}</ol>
+  </div>
+</section>
+<section class="section section--mist" aria-labelledby="sm-h">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="kicker">Balanced scorecard</span><h2 class="h-2xl" id="sm-h">{e(t['measure_title'])}</h2><p class="lede">{e(t['measure_intro'])}</p></div></div>
+    <div class="scorecard" data-stagger="90">{score(t['leading'], 'score--lead')}{score(t['lagging'], 'score--lag')}</div>
+    <div class="rhythm-wrap" data-reveal><h3>{e(t['rhythm_title'])}</h3><ol class="rhythm">{rhythm}</ol></div>
+  </div>
+</section>
+<section class="section" aria-labelledby="st-h">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="kicker">Technology</span><h2 class="h-2xl" id="st-h">{e(t['tech_title'])}</h2><p class="lede">{e(t['tech_intro'])}</p></div></div>
+    <ul class="model model--plain" data-stagger="70">{tech}</ul>
+    <p class="safety-note" data-reveal>{e(t['tech_note'])}</p>
+  </div>
+</section>
+<section class="section on-navy" aria-labelledby="sc-h">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="kicker">Continuous improvement</span><h2 class="h-2xl" id="sc-h">{e(t['cycle_title'])}</h2><p class="lede">{e(t['cycle_intro'])}</p></div></div>
+    <ol class="cycle" data-stagger="90">{cycle}</ol>
+    <ul class="ticks outcomes" data-reveal>{outcomes}</ul>
+  </div>
+</section>
+"""
+    out += cta(p) + footer(p)
+    return write(p.slug, out)
+
+def page_tech():
+    t = TECH
+    p = Page(t["slug"])
+    out = head(p, "Technology and Digital Enablement for 4PL Operations", t["intro"], og_img="warehouse-scan") + nav(p, t["slug"])
+    out += page_hero(p, [("Services", "services"), ("4PL services", "4pl-services"), (t["name"], t["slug"])], t["name"], t["tagline"], img="warehouse-scan", kicker="4PL services")
+    mods = "".join(f'<li><span class="md-n">{n:02d}</span>{viz.ico(k)}<h3>{e(name)}</h3><p>{e(d)}</p></li>' for n, (k, name, d) in enumerate(t["modules"], 1))
+    mods += f'<li class="md-rule">{viz.ico("system")}<p>{e(t["integration"])}</p></li>'
+    related = [("JJKM TMS: our transport management system", "transport-management-system"), ("4PL services", "4pl-services"),
+               ("Control tower and transport management", "technology-logistics-optimization")]
+    rel = "".join(f'<li><a class="link" href="{p.url(s)}">{e(n)}</a></li>' for n, s in related)
+    out += f"""
+<section class="section" aria-labelledby="ov-h">
+  <div class="wrap detail">
+    <div class="prose about-copy" data-reveal><h2 id="ov-h">Overview</h2><p class="about-lead">{e(t['intro'])}</p></div>
+    <aside class="aside-card" data-reveal="right" aria-labelledby="rel-h">
+      <h2 id="rel-h">Related</h2>
+      <ul class="ticks">{rel}</ul>
+      <a class="btn btn--primary" href="{p.url('contact-call-us-now')}?service=4pl-services">Discuss your operation</a>
+    </aside>
+  </div>
+</section>
+<section class="section section--mist" aria-labelledby="pf-h">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="kicker">Platform</span><h2 class="h-2xl" id="pf-h">Platform capabilities</h2><p class="lede">{e(t['modules_intro'])}</p></div></div>
+    <ol class="model" data-stagger="70">{mods}</ol>
+  </div>
+</section>
+<section class="section" aria-label="Outcome">
+  <div class="wrap tech-outcome" data-reveal>
+    <p class="intro-statement">{e(t['outcome'])}</p>
+    <p class="tech-actions"><a class="btn btn--primary" href="{p.url('transport-management-system')}">Explore JJKM TMS</a><a class="btn btn--outline" href="{p.url('4pl-services')}">Our 4PL services</a></p>
+  </div>
+</section>
+"""
+    out += cta(p) + footer(p)
+    return write(p.slug, out)
+
 def page_service(s):
     p = Page(s["slug"])
     out = head(p, s["title"], s["desc"], og_img=s["img"]) + nav(p, s["slug"])
@@ -463,7 +561,7 @@ def page_service(s):
     out += f"""
 <section class="section" aria-labelledby="ov-h">
   <div class="wrap detail">
-    <article class="prose" data-reveal><h2 id="ov-h">Overview</h2>{render_body(s['intro'])}{tms_callout(p) if s['slug'] == 'technology-logistics-optimization' else ''}</article>
+    <article class="prose" data-reveal><h2 id="ov-h">Overview</h2>{render_body(s['intro'])}{tms_callout(p) if s['slug'] == 'technology-logistics-optimization' else ''}{safety_callout(p) if s['slug'] == 'safety-supply-chain-management' else ''}</article>
     <aside class="aside-card" data-reveal="right" aria-labelledby="cov-h">
       <h2 id="cov-h">What this covers</h2>
       <ul class="ticks">{covers}</ul>
@@ -597,18 +695,26 @@ def page_about():
     out = head(p, "About Us: Supply Chain Consulting and 4PL Services", ABOUT[0], og_img="kolkata-victoria") + nav(p, p.slug)
     out += page_hero(p, [("About us", p.slug)], "About JJKM Ventures", "An India-based supply chain consulting and 4PL services firm, bringing together senior industry experience and practical execution capabilities.", img="kolkata-victoria", kicker="About us")
     caps = "".join(f'<li><a href="{p.url(slug)}"><span class="n">{n:02d}</span><b>{e(name)}</b>{icon("arrow")}</a></li>' for n, (name, slug) in enumerate(CAPABILITIES, 1))
-    inds = "".join(f'<li><a class="link" href="{p.url(i["slug"])}">{e(i["name"])}</a></li>' for i in INDUSTRIES)
+    inds = "".join(f'<li><a class="link" href="{p.url(slug)}">{e(name)}</a></li>' for name, slug in ABOUT_SEGMENTS)
     strip = "".join(f"<li>{e(c)}</li>" for c in CAPABILITY_STRIP)
-    avatar = '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e6ebf1"/><circle cx="60" cy="47" r="21" fill="#b8c4d2"/><path d="M20 120c4-26 20-40 40-40s36 14 40 40z" fill="#b8c4d2"/></svg>'
-    team = "".join(f'<li><figure class="team-photo">{f"""<img src="{p.asset('img/team/' + m['photo'])}" alt="{e(m['name'])}" loading="lazy" width="480" height="600">""" if m["photo"] else avatar}</figure>'
-                   f'<h3>{e(m["name"])}</h3><p class="team-role">{e(m["role"])}</p><p>{e(m["bio"])}</p></li>' for m in TEAM)
+
+    def member(m):
+        if m["photo"]:
+            face = f'<img src="{p.asset("img/team/" + m["photo"])}" alt="{e(m["name"])}" loading="lazy" width="240" height="240">'
+        else:  # initials badge until the client sends a photo
+            face = f'<span aria-hidden="true">{e("".join(w[0] for w in m["name"].split()[:2]))}</span>'
+        bio = "".join(f"<p>{e(x)}</p>" for x in m["bio"])
+        return (f'<li class="team-card"><div class="team-id"><figure class="team-photo">{face}</figure>'
+                f'<div><h3>{e(m["name"])}</h3><p class="team-role">{e(m["role"])}</p></div></div><div class="team-bio">{bio}</div></li>')
+    team = "".join(member(m) for m in TEAM)
     out += f"""
 <section class="section">
   <div class="wrap detail">
-    <div class="prose" data-reveal>
+    <div class="prose about-copy" data-reveal>
       <h2>About us</h2>
-      {''.join(f'<p>{e(x)}</p>' for x in ABOUT)}
-      <p class="pull">From advisory and transformation to hands-on 4PL execution.</p>
+      <p class="about-lead">{e(ABOUT_PAGE[0])}</p>
+      <p>{e(ABOUT_PAGE[1])}</p>
+      <div class="about-reach"><span class="ico">{viz.ico("pin", "")}</span><p>{e(ABOUT_PAGE[2])}</p></div>
     </div>
     <aside class="aside-card" data-reveal="right">
       <h2>Our focus industry segments</h2>
@@ -619,8 +725,9 @@ def page_about():
 </section>
 <section class="section" aria-labelledby="team-h">
   <div class="wrap">
-    <div class="head" data-reveal><div><span class="kicker">Our team</span><h2 class="h-2xl" id="team-h">The people behind JJKM</h2><p class="lede">Senior industry professionals with operational, strategic and commercial experience across logistics, distribution, new energy and industrial supply chains.</p></div></div>
+    <div class="head team-head" data-reveal><div><span class="kicker">Our team</span><h2 class="h-2xl" id="team-h">The people behind JJKM</h2><p class="team-tagline">{e(TEAM_INTRO[0])}</p><p class="team-intro">{e(TEAM_INTRO[1])}</p></div></div>
     <ul class="team" data-stagger="90">{team}</ul>
+    <div class="team-collective" data-reveal><h3>{e(TEAM_COLLECTIVE[0])}</h3><div>{"".join(f"<p>{e(x)}</p>" for x in TEAM_COLLECTIVE[1:])}</div></div>
   </div>
 </section>
 <section class="section section--mist" aria-labelledby="cap-h">
@@ -771,9 +878,9 @@ if __name__ == "__main__":
              page_legal("privacy-policy", "Privacy policy", "How JJKM Ventures LLP collects, uses and protects personal data."),
              page_legal("terms-and-conditions", "Terms and conditions", "Terms and conditions for using the JJKM Ventures LLP website."),
              *([] if ARTIFACT else [page_404()])]
-    built += [page_service(s) for s in SERVICES] + [page_industry(i) for i in INDUSTRIES] + [page_tms()]
+    built += [page_service(s) for s in SERVICES] + [page_industry(i) for i in INDUSTRIES] + [page_tms(), page_tech(), page_safety()]
     moved = [redirect(o, n) for o, n in REDIRECTS.items()]
     built.append(page_credits())
     if not ARTIFACT: sitemap([""] + ["about-us-supply-chain-optimization-3pl-services", "services", "industries-collaboration", "faq-supply-chain-management", "contact-call-us-now"]
-            + [s["slug"] for s in SERVICES] + [i["slug"] for i in INDUSTRIES] + ["transport-management-system", "privacy-policy", "terms-and-conditions", "credits"])
+            + [s["slug"] for s in SERVICES] + [i["slug"] for i in INDUSTRIES] + ["transport-management-system", TECH["slug"], SAFETY["slug"], "privacy-policy", "terms-and-conditions", "credits"])
     print(f"Built {len(built)} pages and {len(moved)} redirects into {OUT}")

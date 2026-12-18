@@ -173,7 +173,9 @@ VIZ = {"orbit": orbit, "network": network, "flow": flow, "energy": energy, "risk
 
 # ---------------------------------------------------------------- 4PL delivery model (seven parts + operating principle)
 def model(parts, principle, link=None):
-    cards = "".join(f'<li><span class="md-n">{n:02d}</span>{ico(k)}<h3>{e(t)}</h3><p>{e(d)}</p></li>' for n, (k, t, d) in enumerate(parts, 1))
+    """parts: (icon, title, text[, url]). A url adds a link to that card."""
+    cards = "".join(f'<li><span class="md-n">{n:02d}</span>{ico(k)}<h3>{e(t)}</h3><p>{e(d)}</p>'
+                    f'{f"""<a class="link" href="{u[0]}">Learn more</a>""" if u and u[0] else ""}</li>' for n, (k, t, d, *u) in enumerate(parts, 1))
     more = f'<a class="link" href="{link}">More about our 4PL services</a>' if link else ""
-    cards += f'<li class="md-rule">{ico("shield")}<h3>Operating principle</h3><p>{e(principle)}</p>{more}</li>'
+    cards += f'<li class="md-rule md-wide">{ico("shield")}<h3>Operating principle</h3><p>{e(principle)}</p>{more}</li>'
     return f'<ol class="model" data-stagger="70">{cards}</ol>'
