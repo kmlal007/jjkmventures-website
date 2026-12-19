@@ -6,7 +6,7 @@ import html, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
 from content import (SITE, SERVICE_GROUPS, SERVICES, INDUSTRIES, APPROACH, APPROACH_INTRO, FAQ, FAQ_TOPICS, HEADLINE, INTRO, HOME_INTRO, ABOUT, ABOUT_PAGE,
                      CAPABILITIES, CAPABILITIES_INTRO, CAPABILITY_STRIP, INDUSTRIES_INTRO, FOURPL, FOURPL_INTRO, FOURPL_PRINCIPLE, REDIRECTS, TEAM,
-                     TEAM_INTRO, TEAM_COLLECTIVE, ABOUT_SEGMENTS, TECH, SAFETY)
+                     TEAM_INTRO, TEAM_COLLECTIVE, ABOUT_SEGMENTS, TECH, SAFETY, SIM)
 import viz
 import tms
 
@@ -148,7 +148,7 @@ def head(p, title, desc, og_img="port-cranes", extra="", body_cls=""):
 <a class="skip-link" href="#main">Skip to content</a>
 """
 
-SUBPAGES = {"4pl-services": [(TECH["slug"], TECH["name"])], "safety-supply-chain-management": [(SAFETY["slug"], SAFETY["menu"])]}
+SUBPAGES = {"4pl-services": [(TECH["slug"], TECH["name"])], "safety-supply-chain-management": [(SIM["slug"], SIM["menu"])]}
 
 def nav(p, current):
     cur = lambda k: ' aria-current="page"' if k == current else ""
@@ -168,7 +168,7 @@ def nav(p, current):
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul>
         <li class="nav-item"><a class="nav-link" href="{p.url('about-us-supply-chain-optimization-3pl-services')}"{cur('about-us-supply-chain-optimization-3pl-services')}>About us</a></li>
-        <li class="nav-item{is_cur(['services', TECH['slug'], SAFETY['slug']] + [s['slug'] for s in SERVICES])}" data-dropdown>
+        <li class="nav-item{is_cur(['services', TECH['slug'], SIM['slug']] + [s['slug'] for s in SERVICES])}" data-dropdown>
           <button class="nav-link" type="button" aria-expanded="false" aria-controls="mega-svc">Services {icon('chev', 'chev')}</button>
           <div class="mega" id="mega-svc">{cols}<div class="mega-foot"><span class="muted">Ten service areas</span><a class="link" href="{p.url('services')}">View all services</a></div></div>
         </li>
@@ -216,7 +216,7 @@ def footer(p):
       <div>
         {brand(p)}
         <p>JJKM Ventures LLP is an India-based supply chain consulting and 4PL services firm, based in Kolkata and working across {SITE['region']}.</p>
-        <p><a href="tel:{SITE['phone_href']}">{SITE['phone']}</a><br><a href="mailto:{SITE['email']}">{SITE['email']}</a><br><a href="mailto:{SITE['email_2']}">{SITE['email_2']}</a></p>
+        <p><a href="tel:{SITE['phone_href']}">{SITE['phone']}</a><br><a href="tel:{SITE['phone_2_href']}">{SITE['phone_2']}</a><br><a href="mailto:{SITE['email']}">{SITE['email']}</a><br><a href="mailto:{SITE['email_2']}">{SITE['email_2']}</a></p>
       </div>
       <div><h2>Services</h2><ul>{svc}<li><a href="{p.url('services')}">All services</a></li></ul></div>
       <div><h2>Industries</h2><ul>{ind}</ul></div>
@@ -326,7 +326,7 @@ SLIDES = [
 def page_home():
     p = Page("")
     ld = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": SITE["legal"], "url": SITE["domain"],
-          "logo": SITE["domain"] + "/assets/img/logo-512.png", "telephone": SITE["phone"], "email": SITE["email"],
+          "logo": SITE["domain"] + "/assets/img/logo-512.png", "telephone": [SITE["phone"], SITE["phone_2"]], "email": SITE["email"],
           "address": {"@type": "PostalAddress", "addressLocality": "Kolkata", "addressRegion": "West Bengal", "addressCountry": "IN"},
           "areaServed": ["India", "Indian Subcontinent", "Middle East", "South East Asia"],
           "description": "Integrated supply chain consulting, 4PL services and transport safety."}
@@ -460,18 +460,9 @@ def page_tms():
     out += cta(p) + footer(p)
     return write(p.slug, out)
 
-def safety_callout(p):
-    stages = ", ".join(x[0].lower() for x in SAFETY["stages"][:-1]) + " and " + SAFETY["stages"][-1][0].lower()
-    return (f'<div class="callout"><h2>Our approach to road and transport safety</h2><p>{e(SAFETY["tagline"])} We {stages}, '
-            f'and track progress on a balanced scorecard of leading and lagging indicators.</p>'
-            f'<p><a class="btn btn--primary" href="{p.url(SAFETY["slug"])}">See our safety approach</a></p></div>')
-
-def page_safety():
+def safety_sections(p):
+    """Our approach to road and transport safety: shown on the Road and transport safety service page."""
     t = SAFETY
-    p = Page(t["slug"])
-    out = head(p, "Our Approach to Road and Transport Safety", t["approach_intro"], og_img="highway-india") + nav(p, t["slug"])
-    out += page_hero(p, [("Services", "services"), ("Road and transport safety", "safety-supply-chain-management"), ("Our approach", t["slug"])],
-                     t["name"], t["tagline"], img="highway-india", kicker="Road and transport safety")
     steps = "".join(f"""<li class="step" data-reveal style="--d:{(n-1)*140}ms"><span class="step-num" style="--d:{300 + (n-1)*300}ms">{n:02d}</span>
           <h3>{e(stage)}</h3><span class="when">{e(head_)}</span><p class="step-text">{e(text)}</p></li>""" for n, (stage, head_, text) in enumerate(t["stages"], 1))
     def score(card, cls):
@@ -479,24 +470,24 @@ def page_safety():
         return f'<div class="score {cls}"><h3>{e(name)}</h3><span class="score-tag">{e(tag)}</span><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in items)}</ul></div>'
     rhythm = "".join(f"<li><b>{e(a)}</b><span>{e(b)}</span></li>" for a, b in t["rhythm"])
     tech = "".join(f"<li>{viz.ico(k)}<h3>{e(name)}</h3><p>{e(d)}</p></li>" for k, name, d in t["tech"])
-    tech += f'<li class="md-rule md-wide">{viz.ico("screen")}<h3>{e(t["simulator"][0])}</h3><p>{e(t["simulator"][1])}</p></li>'
+    tech += f'<li class="md-rule md-wide">{viz.ico("screen")}<h3>{e(t["simulator"][0])}</h3><p>{e(t["simulator"][1])}</p><a class="link" href="{p.url(SIM["slug"])}">See simulator-based driver training</a></li>'
     cycle = "".join(f"<li><span>{n:02d}</span><b>{e(a)}</b><small>{e(b)}</small></li>" for n, (a, b) in enumerate(t["cycle"], 1))
     outcomes = "".join(f"<li>{e(x)}</li>" for x in t["outcomes"])
-    out += f"""
-<section class="section" aria-labelledby="sa-h">
+    return f"""
+<section class="section section--mist" id="approach" aria-labelledby="sa-h">
   <div class="wrap">
     <div class="head" data-reveal><div><span class="kicker">Our approach</span><h2 class="h-2xl" id="sa-h">{e(t['approach_title'])}</h2><p class="lede">{e(t['approach_intro'])}</p></div></div>
     <ol class="steps steps--5"><span class="track" aria-hidden="true"></span>{steps}</ol>
   </div>
 </section>
-<section class="section section--mist" aria-labelledby="sm-h">
+<section class="section" aria-labelledby="sm-h">
   <div class="wrap">
     <div class="head" data-reveal><div><span class="kicker">Balanced scorecard</span><h2 class="h-2xl" id="sm-h">{e(t['measure_title'])}</h2><p class="lede">{e(t['measure_intro'])}</p></div></div>
     <div class="scorecard" data-stagger="90">{score(t['leading'], 'score--lead')}{score(t['lagging'], 'score--lag')}</div>
     <div class="rhythm-wrap" data-reveal><h3>{e(t['rhythm_title'])}</h3><ol class="rhythm">{rhythm}</ol></div>
   </div>
 </section>
-<section class="section" aria-labelledby="st-h">
+<section class="section section--mist" aria-labelledby="st-h">
   <div class="wrap">
     <div class="head" data-reveal><div><span class="kicker">Technology</span><h2 class="h-2xl" id="st-h">{e(t['tech_title'])}</h2><p class="lede">{e(t['tech_intro'])}</p></div></div>
     <ul class="model model--plain" data-stagger="70">{tech}</ul>
@@ -508,6 +499,63 @@ def page_safety():
     <div class="head" data-reveal><div><span class="kicker">Continuous improvement</span><h2 class="h-2xl" id="sc-h">{e(t['cycle_title'])}</h2><p class="lede">{e(t['cycle_intro'])}</p></div></div>
     <ol class="cycle" data-stagger="90">{cycle}</ol>
     <ul class="ticks outcomes" data-reveal>{outcomes}</ul>
+  </div>
+</section>
+"""
+
+def page_sim():
+    t = SIM
+    p = Page(t["slug"])
+    out = head(p, "Simulator-Based Driver Training", t["intro"][0], og_img="driver-simulator") + nav(p, t["slug"])
+    out += page_hero(p, [("Services", "services"), ("Road and transport safety", "safety-supply-chain-management"), ("Simulator-based driver training", t["slug"])],
+                     t["name"], t["tagline"], img="driver-simulator", kicker="Road and transport safety")
+    related = [("Our approach to road and transport safety", "safety-supply-chain-management", "#approach"), ("Road and transport safety", "safety-supply-chain-management", ""),
+               ("Control tower and transport management", "technology-logistics-optimization", "")]
+    rel = "".join(f'<li><a class="link" href="{p.url(s)}{f}">{e(n)}</a></li>' for n, s, f in related)
+    inputs = "".join(f"<li>{e(x)}</li>" for x in t["inputs"])
+    def card(title, items, cls=""):
+        return f'<div class="score {cls}"><h3>{e(title)}</h3><ul class="ticks">{"".join(f"<li>{x}</li>" for x in items)}</ul></div>'
+    groups = "".join(card(g, [f"<b>{e(a)}</b>: {e(b)}" for a, b in items]) for g, items in t["groups"])
+    loop = "".join(f"<li><b>{e(a)}</b><span>{e(b)}</span></li>" for a, b in t["loop"])
+    pilot = "".join(f"<li><span>{n:02d}</span><b>{e(a)}</b><small>{e(b)}</small></li>" for n, (a, b) in enumerate(t["pilot"], 1))
+    out += f"""
+<section class="section" aria-labelledby="ov-h">
+  <div class="wrap detail">
+    <div class="prose about-copy" data-reveal><h2 id="ov-h">Overview</h2><p class="about-lead">{e(t['intro'][0])}</p><p>{e(t['intro'][1])}</p></div>
+    <aside class="aside-card" data-reveal="right" aria-labelledby="rel-h">
+      <h2 id="rel-h">Related</h2>
+      <ul class="ticks">{rel}</ul>
+      <a class="btn btn--primary" href="{p.url('contact-call-us-now')}?service=safety-supply-chain-management">Discuss driver training</a>
+    </aside>
+  </div>
+</section>
+<section class="section section--mist viz-section" aria-labelledby="sd-h">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="kicker">Incident-led design</span><h2 class="h-2xl" id="sd-h">{e(t['design_title'])}</h2><p class="lede">{e(t['design_intro'])}</p></div></div>
+    {viz._fig("vz-sim", viz._path(t["design"], mod="pt--many"))}
+    <div class="sim-inputs" data-reveal><b>Key inputs</b><ul class="chips">{inputs}</ul></div>
+  </div>
+</section>
+<section class="section" aria-labelledby="sm-h">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="kicker">Simulator methodology</span><h2 class="h-2xl" id="sm-h">{e(t['method_title'])}</h2></div></div>
+    <div class="scorecard scorecard--3" data-stagger="90">{groups}</div>
+    <div class="rhythm-wrap" data-reveal><h3>The learning loop</h3><ol class="rhythm rhythm--5">{loop}</ol></div>
+    <p class="safety-note" data-reveal>{e(t['standard'])}</p>
+  </div>
+</section>
+<section class="section section--mist" aria-labelledby="sc-h">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="kicker">In-house capability</span><h2 class="h-2xl" id="sc-h">{e(t['centre_title'])}</h2><p class="lede">{e(t['centre_intro'])}</p></div></div>
+    <div class="scorecard" data-stagger="90">{card(t['facility'][0], [e(x) for x in t['facility'][1]])}{card(t['delivery'][0], [e(x) for x in t['delivery'][1]], 'score--lag')}</div>
+    <p class="safety-note" data-reveal>{e(t['outcome'])}</p>
+  </div>
+</section>
+<section class="section on-navy" aria-labelledby="sp-h">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="kicker">Pilot and implementation</span><h2 class="h-2xl" id="sp-h">{e(t['pilot_title'])}</h2><p class="lede">{e(t['pilot_intro'])}</p></div></div>
+    <ol class="cycle cycle--7" data-stagger="70">{pilot}</ol>
+    <p class="sim-decision" data-reveal>{e(t['pilot_decision'])}</p>
   </div>
 </section>
 """
@@ -561,7 +609,7 @@ def page_service(s):
     out += f"""
 <section class="section" aria-labelledby="ov-h">
   <div class="wrap detail">
-    <article class="prose" data-reveal><h2 id="ov-h">Overview</h2>{render_body(s['intro'])}{tms_callout(p) if s['slug'] == 'technology-logistics-optimization' else ''}{safety_callout(p) if s['slug'] == 'safety-supply-chain-management' else ''}</article>
+    <article class="prose" data-reveal><h2 id="ov-h">Overview</h2>{render_body(s['intro'])}{tms_callout(p) if s['slug'] == 'technology-logistics-optimization' else ''}</article>
     <aside class="aside-card" data-reveal="right" aria-labelledby="cov-h">
       <h2 id="cov-h">What this covers</h2>
       <ul class="ticks">{covers}</ul>
@@ -573,7 +621,7 @@ def page_service(s):
 <section class="section section--mist viz-section" aria-labelledby="vz-h">
   <div class="wrap">
     <div class="head" data-reveal><div><span class="kicker">{e(s['viz_kicker'])}</span><h2 class="h-2xl" id="vz-h">{e(s['viz_title'])}</h2><p class="lede">{e(s['viz_lede'])}</p></div></div>
-    {viz.VIZ[s['viz']]()}
+    {viz.VIZ[s['viz']](*[s['stages']] if 'stages' in s else [])}
   </div>
 </section>
 """
@@ -589,15 +637,17 @@ def page_service(s):
         out += fourpl_section(p, mist=False, link=False)
     elif s["process"] == "advisory":
         out += approach_section(p, mist=True, anchor=False)
+    elif s["process"] == "safety":
+        out += safety_sections(p)
     qs = "".join(f"<li>{e(q)}</li>" for q in s["questions"])
     oc = "".join(f"<li>{e(o)}</li>" for o in s["outcomes"])
-    out += f"""<section class="section{' section--mist' if s['process'] != 'advisory' else ''}" aria-labelledby="q-h">
+    out += f"""<section class="section{' section--mist' if s['process'] not in ('advisory', 'safety') else ''}" aria-labelledby="q-h">
   <div class="wrap qa">
     <div data-reveal><span class="kicker">Questions we help answer</span><h2 class="h-xl" id="q-h">Where this service helps</h2><ul class="qlist" data-stagger="80">{qs}</ul></div>
     <div data-reveal="right"><h2 class="h-md qa-h">What we focus on</h2><ul class="chips chips--lg">{oc}</ul></div>
   </div>
 </section>
-<section class="section{' section--mist' if s['process'] == 'advisory' else ''}" aria-labelledby="rel-h">
+<section class="section{' section--mist' if s['process'] in ('advisory', 'safety') else ''}" aria-labelledby="rel-h">
   <div class="wrap">
     <div class="head" data-reveal><div><span class="kicker">Related services</span><h2 class="h-xl" id="rel-h">Services that often go together</h2></div><a class="btn btn--outline" href="{p.url('services')}">All services</a></div>
     <div class="svc-grid" data-stagger="80">{''.join(svc_card(p, o) for o in others[:4])}</div>
@@ -766,7 +816,7 @@ def page_faq():
 
 def page_contact():
     p = Page("contact-call-us-now")
-    out = head(p, "Contact Us", "Contact JJKM Ventures in Kolkata. Call +91 97487 32676 or email jjkmventures@gmail.com.", og_img="kolkata-skyline") + nav(p, p.slug)
+    out = head(p, "Contact Us", f"Contact JJKM Ventures in Kolkata. Call {SITE['phone']} or email {SITE['email']}.", og_img="kolkata-skyline") + nav(p, p.slug)
     out += page_hero(p, [("Contact us", p.slug)], "Contact us", "Fill out the form with your details and we will get in touch to understand your specific needs. You can also call or email us directly.", img="kolkata-skyline", kicker="Contact")
     svc_opts = '<option value="JJKM TMS (transport management system)" data-slug="transport-management-system">JJKM TMS (transport management system)</option>' + "".join(f'<option value="{e(s["name"])}" data-slug="{s["slug"]}">{e(s["name"])}</option>' for s in SERVICES)
     ind_opts = "".join(f'<option value="{e(i["name"])}" data-slug="{i["slug"]}">{e(i["name"])}</option>' for i in INDUSTRIES) + "<option>Other</option>"
@@ -774,7 +824,7 @@ def page_contact():
   <div class="office" data-reveal="left">
     <h2 class="h-xl" style="margin-bottom:1.5rem;color:var(--navy-900)">JJKM Ventures LLP</h2>
     <dl>
-      <div><dt>Phone</dt><dd><a href="tel:{SITE['phone_href']}">{SITE['phone']}</a></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:{SITE['phone_href']}">{SITE['phone']}</a><br><a href="tel:{SITE['phone_2_href']}">{SITE['phone_2']}</a></dd></div>
       <div><dt>Email</dt><dd><a href="mailto:{SITE['email']}">{SITE['email']}</a><br><a href="mailto:{SITE['email_2']}">{SITE['email_2']}</a></dd></div>
       <div><dt>Office</dt><dd>Kolkata<span>West Bengal, India</span></dd></div>
       <div><dt>Region</dt><dd>{SITE['region']}</dd></div>
@@ -860,7 +910,8 @@ def page_404():
 def redirect(old, new):
     """Static redirect for a retired URL (GitHub Pages has no server-side redirects)."""
     p = Page(old)
-    to = p.url(new)
+    new, _, frag = new.partition("#")
+    to = p.url(new) + (f"#{frag}" if frag else "")
     return write(old, f"""<!DOCTYPE html>
 <html lang="en-IN"><head><meta charset="utf-8"><title>Page moved | JJKM Ventures</title>
 <meta name="robots" content="noindex"><link rel="canonical" href="{SITE['domain']}/{new}/"><link rel="icon" href="{p.asset('img/favicon-32.png')}">
@@ -878,9 +929,9 @@ if __name__ == "__main__":
              page_legal("privacy-policy", "Privacy policy", "How JJKM Ventures LLP collects, uses and protects personal data."),
              page_legal("terms-and-conditions", "Terms and conditions", "Terms and conditions for using the JJKM Ventures LLP website."),
              *([] if ARTIFACT else [page_404()])]
-    built += [page_service(s) for s in SERVICES] + [page_industry(i) for i in INDUSTRIES] + [page_tms(), page_tech(), page_safety()]
+    built += [page_service(s) for s in SERVICES] + [page_industry(i) for i in INDUSTRIES] + [page_tms(), page_tech(), page_sim()]
     moved = [redirect(o, n) for o, n in REDIRECTS.items()]
     built.append(page_credits())
     if not ARTIFACT: sitemap([""] + ["about-us-supply-chain-optimization-3pl-services", "services", "industries-collaboration", "faq-supply-chain-management", "contact-call-us-now"]
-            + [s["slug"] for s in SERVICES] + [i["slug"] for i in INDUSTRIES] + ["transport-management-system", TECH["slug"], SAFETY["slug"], "privacy-policy", "terms-and-conditions", "credits"])
+            + [s["slug"] for s in SERVICES] + [i["slug"] for i in INDUSTRIES] + ["transport-management-system", TECH["slug"], SIM["slug"], "privacy-policy", "terms-and-conditions", "credits"])
     print(f"Built {len(built)} pages and {len(moved)} redirects into {OUT}")

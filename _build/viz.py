@@ -152,21 +152,13 @@ def levers():
 # ---------------------------------------------------------------- M&A and market entry: staged path
 def _path(stages, extra="", mod=""):
     lis = "".join(f'<li style="--i:{i}"><span class="pt-dot">{i + 1}</span><b>{e(t)}</b><small>{e(d)}</small></li>' for i, (t, d) in enumerate(stages))
-    return f'<div class="pt {mod}"><span class="pt-line" aria-hidden="true"><i></i></span><ol>{lis}</ol></div>{extra}'
+    return f'<div class="pt {mod}" style="--n:{len(stages)}"><span class="pt-line" aria-hidden="true"><i></i></span><ol>{lis}</ol></div>{extra}'
 
-def deal():
-    checks = ["Market and customers", "Operations and assets", "People and safety", "Risks and mitigations", "Inputs to valuation"]
-    cl = "".join(f'<li style="--i:{i}">{ico("check", "ck")}{e(c)}</li>' for i, c in enumerate(checks))
-    extra = f'<div class="pt-checks"><b>Due diligence covers</b><ul>{cl}</ul></div>'
-    stages = [("Evaluation", "Commercial and operational evaluation"), ("Due diligence", "Business due diligence"),
-              ("Transaction", "Transaction support"), ("Integration", "Post-acquisition integration support")]
-    return _fig("vz-deal", _path(stages, extra))
+def deal(stages):
+    return _fig("vz-deal", _path(stages, mod="pt--many"))
 
-def entry():
-    stages = [("Understand", "Market, demand and service landscape"), ("Establish", "Entry plan and business setup"),
-              ("Set up operations", "Logistics, processes and service providers"), ("Scale and develop", "New locations and markets")]
-    extra = f'<p class="pt-region">{ico("pin")}India and the wider Indian Subcontinent, the Middle East and South East Asia</p>'
-    return _fig("vz-entry", _path(stages, extra, "pt--route"))
+def entry(stages):
+    return _fig("vz-entry", _path(stages, mod="pt--route"))
 
 VIZ = {"orbit": orbit, "network": network, "flow": flow, "energy": energy, "risk": risk, "tower": tower,
        "esg": esg, "levers": levers, "deal": deal, "entry": entry}

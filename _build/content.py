@@ -11,8 +11,10 @@ SITE = {
     "domain": "https://www.jjkmventures.com",
     "phone": "+91 97487 32676",
     "phone_href": "+919748732676",
-    "email": "jjkmventures@gmail.com",
-    "email_2": "angshuman@jjkmventures.com",
+    "phone_2": "+91 82408 53068",
+    "phone_2_href": "+918240853068",
+    "email": "angshuman@jjkmventures.com",
+    "email_2": "chatterjee@jjkmventures.com",
     "city": "Kolkata, West Bengal, India",
     "region": "India and the wider Indian Subcontinent, the Middle East and South East Asia",
 }
@@ -156,12 +158,9 @@ FOURPL = [
     # optional 4th item: slug of a page the card links to
     ("screen", "Technology & Digital Enablement", "An integrated, AI-enabled Transport Management System (TMS) connecting planning, order management, transportation and delivery confirmation on a single digital platform.", "technology-digital-enablement"),
 ]
-# Road and transport safety approach page (from the client's deck "JJKM- Approach Road Transport Safety.pptx", 2026-12-18).
+# Our approach to road and transport safety (client deck "JJKM- Approach Road Transport Safety.pptx", 2026-12-18).
+# Shown as sections of the Road and transport safety service page (safety_sections in build.py) since 2026-12-19.
 SAFETY = {
-    "slug": "road-transport-safety-approach",
-    "name": "Our Approach to Road & Transport Safety",
-    "menu": "Our safety approach",
-    "tagline": "From safety assessment to measurable performance improvement.",
     "approach_title": "A structured, end-to-end safety approach",
     "approach_intro": "We work with clients to assess, manage, monitor and continuously improve transport safety across own and contracted fleets.",
     # (stage, headline, text): a sequence, shown as numbered steps
@@ -194,6 +193,64 @@ SAFETY = {
     "cycle_intro": "Our objective is to move beyond compliance and embed a proactive, measurable and sustainable safety culture.",
     "cycle": [("Measure", "Establish baseline & KPIs"), ("Manage", "Set standards & accountability"), ("Monitor", "Track behaviour & performance"), ("Improve", "Intervene, learn & strengthen")],
     "outcomes": ["Safer drivers", "Better-controlled fleets", "Reduced exposure to risk", "Stronger operational accountability"],
+}
+# Simulator page: from the client's driver simulator deck (local docs folder, not published), made generic
+# (no client name, no indicative durations, hardware list shortened). Linked from the Safety approach page.
+SIM = {
+    "slug": "simulator-driver-training",
+    "name": "Simulator-Based Driver Training",
+    "menu": "Simulator-based driver training",
+    "tagline": "Practise high-risk decisions safely, realistically and repeatedly.",
+    "intro": ["Simulation complements classroom and hands-on training. Drivers experience challenging conditions without exposing people, vehicles or cargo to actual risk.",
+              "We build a customised programme around your actual incidents, near misses, fleet characteristics and operating routes, and help you run it in-house."],
+    "design_title": "Turn your road-risk history into practical driver learning",
+    "design_intro": "A customised programme built around actual incidents, near misses, fleet characteristics and operating routes.",
+    "design": [
+        ("Collect", "Historical incidents, near misses, vehicle damage, fleet and route data."),
+        ("Classify", "Group by event type, severity, vehicle, route, time and contributing factors."),
+        ("Analyse", "Identify repeat patterns, severity and exposure-adjusted risk trends."),
+        ("Prioritise", "Rank risks by frequency, potential consequence and training suitability."),
+        ("Design", "Build scenarios with clear objectives, decision points and scoring rules."),
+        ("Validate", "Review realism and operational accuracy with your subject experts."),
+        ("Evaluate", "Compare baseline and post-training competency; monitor fleet indicators."),
+    ],
+    "inputs": ["Incident and investigation records", "Near-miss and unsafe-act observations", "Fleet and driver profile", "Route and delivery-site risks", "Journey exposure"],
+    "method_title": "What drivers practise",
+    # (group, [(topic, detail)])
+    "groups": [
+        ("Road and route risk", [("Defensive driving", "spacing, speed, hazard scanning and braking"),
+                                 ("Route risk", "narrow access, sharp bends, low clearance and turn-back decisions"),
+                                 ("Night and adverse weather", "rain, glare, fog and low-friction surfaces")]),
+        ("Vehicle and site control", [("Reversing and manoeuvring", "blind spots, yards and loading bays"),
+                                      ("Heavy vehicle and tanker safety", "stability, centre of gravity, cornering and rollover risk"),
+                                      ("Customer-site delivery", "pedestrians, congestion and safe positioning")]),
+        ("Driver response and learning", [("Fatigue and distraction", "alertness, reaction and fitness to drive"),
+                                          ("Emergency response", "unexpected hazards, controlled braking and loss of control"),
+                                          ("Real incident recreation", "client-approved, anonymised events")]),
+    ],
+    "loop": [("Brief", "Objectives and hazards"), ("Simulate", "Driver makes decisions"), ("Capture", "Actions and event data"),
+             ("Debrief", "Feedback and safer choices"), ("Reassess", "Repeat and verify improvement")],
+    "standard": "Every scenario is realistic, controlled and repeatable, with observable behaviours and scoring criteria. Feedback explains the outcome and the safer alternative, and high-risk modules are validated by your subject experts.",
+    "centre_title": "A driver safety and competency development centre",
+    "centre_intro": "An enduring training platform, not simply an equipment purchase.",
+    "facility": ("Simulator and facility", ["Commercial-vehicle cockpit, seating and controls, with manual or automatic transmission to match your fleet",
+                                            "Panoramic multi-screen or immersive visuals, with vehicle dynamics representative of the vehicle class",
+                                            "Scenario software with configurable conditions, repeatability and event logging",
+                                            "Instructor station, assessment engine and individual performance reports"]),
+    "delivery": ("Programme delivery and support", ["Supply, installation and commissioning of the simulator",
+                                                    "Customised scenario and training-module development",
+                                                    "Integration with physical and hands-on driving interventions",
+                                                    "Driver competency assessment and performance reporting",
+                                                    "Train-the-trainer for nominated operators, trainers and assessors",
+                                                    "Ongoing technical, training and programme support"]),
+    "outcome": "The result: consistent training records, visible competency gaps, internal trainer ownership and continuous improvement as risks and routes evolve.",
+    "pilot_title": "Start with a risk-based pilot. Measure. Refine. Scale.",
+    "pilot_intro": "Establish a competency baseline, validate customised scenarios and demonstrate training effectiveness before wider rollout.",
+    "pilot": [("Baseline", "Initial knowledge and simulator assessment"), ("Brief", "Hazards, objectives and simulator instructions"),
+              ("Practise", "Assigned scenarios with instructor guidance"), ("Feedback", "Review decisions, errors and safer alternatives"),
+              ("Re-practise", "Repeat scenarios where gaps remain"), ("Assess", "Evaluate against agreed pass criteria"),
+              ("Certify", "Programme completion and internal competency record")],
+    "pilot_decision": "At the end of the pilot we compare baseline and post-training competency, review assessment evidence and relevant fleet indicators, then agree whether to go, adjust or scale.",
 }
 # Technology page (client copy 2026-12-18). modules: (icon, name, text), in execution order from planning to performance.
 TECH = {
@@ -329,7 +386,7 @@ SERVICES = [
         "covers": ["Bioenergy", "Biofuels", "LNG", "Green hydrogen"],
     },
     {
-        "slug": "safety-supply-chain-management", "group": "energy", "img": "highway-india", "viz": "risk", "process": "advisory",
+        "slug": "safety-supply-chain-management", "group": "energy", "img": "highway-india", "viz": "risk", "process": "safety",
         "name": "Road and transport safety",
         "short": "Transport safety strategy, safety management systems, risk assessment, driver engagement, training and audits.",
         "title": "Road and Transport Safety Consulting",
@@ -383,10 +440,10 @@ SERVICES = [
     {
         "slug": "sustainability-esg-risk-mitigation", "group": "advisory", "img": "wind-farm", "viz": "esg", "process": "advisory",
         "name": "Sustainability and ESG risk mitigation",
-        "short": "Identify and address supply chain sustainability risks, strengthen ESG practices and improve resilience.",
+        "short": "Identify and mitigate supply chain sustainability risks, strengthen ESG practices, reduce environmental impact and build resilience.",
         "title": "Sustainability and ESG Risk Mitigation in the Supply Chain",
-        "desc": "Support to identify and address supply chain sustainability risks, measure logistics emissions, strengthen ESG practices with suppliers and transporters, and improve operational resilience.",
-        "lede": "Support to identify and address supply chain sustainability risks, strengthen ESG practices and improve operational resilience.",
+        "desc": "Support to identify and mitigate supply chain sustainability risks, measure logistics emissions, strengthen ESG practices with suppliers and transporters, reduce environmental impact and build operational resilience.",
+        "lede": "Support to identify and mitigate supply chain sustainability risks, strengthen ESG practices, reduce environmental impact and build operational resilience.",
         # TODO(client): draft written from general knowledge at the client's request; replace with JJKM's own scope.
         "intro": [
             ("p", "For most businesses, the largest share of environmental and social risk sits outside their own sites: with suppliers, in transport and warehousing, and in distribution to customers. Customers, lenders and regulators increasingly expect companies to know where those risks are and what is being done about them."),
@@ -436,52 +493,57 @@ SERVICES = [
     {
         "slug": "m-and-a-with-due-diligence-acquisition-targets", "group": "advisory", "img": "kolkata-victoria", "viz": "deal", "process": None,
         "name": "M&A and due diligence",
-        "short": "Commercial and operational evaluation, transaction support, business due diligence and post-acquisition integration support.",
+        "short": "Commercial and operational evaluation, buy-side and sell-side advisory, buyer–seller identification, valuation support, transaction facilitation, business due diligence and post-acquisition integration.",
         "title": "M&A and Due Diligence in Transportation & Logistics",
-        "desc": "Mergers and acquisitions support: commercial and operational evaluation, transaction support, business due diligence and post-acquisition integration support.",
-        "lede": "Commercial and operational evaluation, transaction support, business due diligence and post-acquisition integration support.",
+        "desc": "Mergers and acquisitions support: commercial and operational evaluation, buy-side and sell-side advisory, buyer–seller identification, valuation support, transaction facilitation, business due diligence and post-acquisition integration.",
+        "lede": "Commercial and operational evaluation, buy-side and sell-side advisory, buyer–seller identification, valuation support, transaction facilitation, business due diligence and post-acquisition integration.",
         "intro": [
-            ("p", "We start by understanding your investment thesis and business objectives, whether the target is a stand-alone acquisition or a bolt-on to an existing business."),
-            ("p", "Then we evaluate the business commercially and operationally: its market, its operations, its risks and every criterion that matters to the viability of the deal."),
-            ("pull", "The goal is to find a way to make the deal work, even when challenges surface during diligence."),
-            ("p", "Where diligence reveals weaknesses, we identify practical post-transaction mitigations. Where issues affect valuation, we give fact-based analysis to help set the right price and structure."),
+            ("p", "We work with businesses, investors and promoters across the M&A lifecycle, supporting acquisitions, divestments, investments and business exits."),
+            ("p", "We identify suitable buyers for sellers and acquisition opportunities for buyers, based on their strategic and commercial objectives. We handhold both parties through the transaction process, facilitating discussions, due diligence and negotiations, while providing fact-based valuation support to help achieve a fair and mutually acceptable deal."),
+            ("p", "Our involvement extends from initial evaluation through transaction closure and, where required, post-acquisition integration."),
         ],
         "viz_kicker": "Deal stages", "viz_title": "From first evaluation to integration",
         "viz_lede": "Each stage builds on the last, so what diligence finds shapes the deal and the integration plan.",
-        "includes": [
-            ("Commercial and operational evaluation", "Market opportunity, customer base, operations, assets, people and safety, assessed from an operator's point of view."),
-            ("Business due diligence", "A structured review of the business and its risks, with findings ranked by their effect on the deal."),
-            ("Transaction support", "Input to valuation, negotiation and deal structuring."),
-            ("Post-acquisition integration", "Integration planning, operational alignment and performance monitoring after the deal."),
+        "stages": [
+            ("Buy-side advisory", "Identifying and evaluating suitable acquisition opportunities."),
+            ("Sell-side advisory", "Identifying and engaging potential buyers and strategic investors."),
+            ("Buyer–seller identification", "Connecting businesses with suitable transaction counterparts based on strategic, commercial and investment objectives."),
+            ("Valuation and transaction support", "Supporting fair, fact-based business valuation, deal structuring and commercial negotiations."),
+            ("Commercial and operational due diligence", "Evaluating business performance, operations, assets, market position and risks."),
+            ("Transaction facilitation", "Coordinating the transaction process and handholding parties through key stages."),
+            ("Post-acquisition integration", "Supporting transition, restructuring and value realisation following the transaction."),
         ],
+        "includes": [],
         "questions": ["Is this business as strong commercially and operationally as it looks?", "Which risks affect the price or the structure of the deal?", "What needs to happen in the first months after completion?"],
         "outcomes": ["Evaluation", "Due diligence", "Transaction support", "Integration"],
-        "covers": ["Commercial and operational evaluation", "Transaction support", "Business due diligence", "Post-acquisition integration support"],
+        "covers": ["Buy-side and sell-side advisory", "Buyer–seller identification", "Valuation and transaction support", "Commercial and operational due diligence", "Transaction facilitation", "Post-acquisition integration"],
     },
     {
         "slug": "market-analysis-industry-verticals", "group": "advisory", "img": "port-jnpt", "viz": "entry", "process": "advisory",
         "name": "Market entry and business setup",
-        "short": "Practical support for new entrants to establish, scale or develop operations in India and the wider Indian Subcontinent, the Middle East and South East Asia.",
+        "short": "Practical support for new entrants to establish, scale or develop operations in India.",
         "title": "Market Entry and Business Setup in India",
-        "desc": "Practical support for new entrants seeking to establish, scale or develop operations in India and the wider Indian Subcontinent, the Middle East and South East Asia.",
-        "lede": "Practical support for new entrants seeking to establish, scale or develop operations in India and the wider Indian Subcontinent, the Middle East and South East Asia.",
-        # TODO(client): the proposal gives one line for this service; confirm scope and add detail.
+        "desc": "Practical support for new entrants seeking to establish, scale or develop operations in India.",
+        "lede": "Practical support for new entrants seeking to establish, scale or develop operations in India.",
         "intro": [
             ("p", "Entering a new market takes more than a business plan. New entrants need to understand the market, set up operations and logistics, and find reliable service providers."),
-            ("p", "We help new entrants establish their business in India and the wider Indian Subcontinent, the Middle East and South East Asia, drawing on industry insight and a wide network of service providers."),
+            ("p", "We help new entrants establish their business in India, drawing on industry insight and a wide network of service providers."),
             ("p", "We understand our industry verticals both as service providers and as customers of those services, which lets us assess a market from both sides."),
         ],
         "viz_kicker": "Entry roadmap", "viz_title": "Establish, scale and develop",
-        "viz_lede": "A step-by-step path from understanding the market to running and growing operations.",
-        "includes": [
-            ("Market understanding", "Data-driven analysis of demand, competition and the service landscape to support your entry decision."),
-            ("Entry and setup planning", "A practical plan for how and where to establish operations."),
-            ("Operations and logistics setup", "Supply chain and logistics operations, from transport and warehousing to processes and systems, with reliable service providers."),
-            ("Scaling and development", "Support as operations grow into new locations and markets."),
+        # Stages, lede and focus come from the client's deck docs/JJKMMarketEntry.pptx.
+        "viz_lede": "We help businesses evaluate new markets, shape the right entry strategy and establish operations, combining market insight, local partnerships and hands-on implementation.",
+        "stages": [
+            ("Market assessment", "Assess market potential, industry landscape, customers, competition and regulatory environment."),
+            ("Entry strategy", "Evaluate entry models, investment needs, commercial viability and local partnership options."),
+            ("Business set-up", "Support entity set-up, partner identification, infrastructure, resources and operational readiness."),
+            ("Launch and development", "Support initial operations, customer and supplier relationships, distribution and business development."),
+            ("Growth and expansion", "Track performance, identify growth opportunities, strengthen partnerships and support expansion."),
         ],
+        "includes": [],
         "questions": ["Is there room for us in this market, and where should we start?", "How should we set up operations and logistics?", "Which service providers can we rely on?"],
-        "outcomes": ["Market understanding", "Business setup", "Operations", "Service providers"],
-        "covers": ["Market understanding", "Business setup", "Operations and logistics setup", "Scaling and development"],
+        "outcomes": ["Market access", "Local partnerships", "Business establishment", "Commercial development", "Sustainable growth"],
+        "covers": ["Market assessment", "Entry strategy", "Business set-up", "Launch and development", "Growth and expansion"],
     },
 ]
 
@@ -531,8 +593,8 @@ INDUSTRIES = [
             "The Indian oil and gas industry is set for significant growth, driven by rising demand for petroleum products and expanding gas pipeline capacity. The downstream sector in particular is expected to grow with energy demand.",
             "The chemical industry covers bulk chemicals, specialty chemicals, agrochemicals, petrochemicals, polymers and fertilisers, and is one of the largest chemical sectors in the world.",
         ],
-        "stats": [("~US$220 bn", "Size of India's chemical industry in 2023"), ("US$400–450 bn", "Projected size by 2030"), ("Up to US$1 tn", "Projected size by 2040")],
-        "stats_note": "Source: NITI Aayog, Chemical Industry: Powering India's Participation in Global Value Chains (July 2025).",
+        "stats": [("~₹20 lakh cr", "Size of India's chemical industry in 2023"), ("₹37–41 lakh cr", "Projected size by 2030"), ("₹92 lakh cr", "Projected size by 2040, at the upper end")],
+        "stats_note": "Source: NITI Aayog, Chemical Industry: Powering India's Participation in Global Value Chains (July 2025). Published in US dollars (US$220 bn, US$400–450 bn and up to US$1 tn); converted at about ₹92 per US$, the RBI reference rate in December 2026.",
         "challenges": [
             ("Transport intensity", "Longer supply lines make distribution transport-heavy."),
             ("Complex logistics", "Shipping lines, transporters and environmental agencies all add complexity."),
@@ -673,13 +735,13 @@ INDUSTRIES = [
         "desc": "Consulting for third-party logistics (3PL) companies and logistics service providers in India: strategy, operations, technology, compliance and both organic and inorganic growth.",
         "short": "Strategy, operations and growth for logistics companies.",
         "lede": "India's 3PL industry is growing fast, driven by more complex supply chains, globalisation and the push to cut cost. We help 3PL companies and logistics service providers grow, both organically and through acquisitions.",
-        "fact": ("~US$36 billion", "Estimated size of India's 3PL market in 2025."),
+        "fact": ("~₹3.3 lakh crore", "Estimated size of India's 3PL market in 2025 (about US$36 billion)."),
         "context": [
             "The market covers domestic and international transportation management, value-added warehousing, cold chain, coastal shipping and container freight stations. Growth in manufacturing, new energy, FMCG, retail and e-commerce is driving demand.",
             "E-commerce, government programmes such as Make in India and the National Infrastructure Pipeline, new technology, urbanisation and quick commerce are all opening new opportunities in high-value goods, bulky shipments and reverse logistics.",
         ],
-        "stats": [("~US$36 bn", "Estimated market size, 2025"), ("US$50.6 bn", "Projected market size by 2031 (Mordor Intelligence)"), ("5.8–8.2%", "Range of projected annual growth rates in published forecasts")],
-        "stats_note": "Sources: Mordor Intelligence (2026–2031 forecast), Credence Research and Expert Market Research (2025–2035 forecasts).",
+        "stats": [("~₹3.3 lakh cr", "Estimated market size, 2025"), ("~₹4.7 lakh cr", "Projected market size by 2031 (Mordor Intelligence)"), ("5.8–8.2%", "Range of projected annual growth rates in published forecasts")],
+        "stats_note": "Sources: Mordor Intelligence (2026–2031 forecast), Credence Research and Expert Market Research (2025–2035 forecasts). Published in US dollars (US$36 bn and US$50.6 bn); converted at about ₹92 per US$, the RBI reference rate in December 2026.",
         "challenges": [
             ("Inadequate infrastructure", "Poor roads and high logistics costs hold the sector back."),
             ("Cost and efficiency", "Logistics costs are high and operations often inefficient."),
@@ -703,6 +765,8 @@ REDIRECTS = {
     "logistics-procurement": "efficiency-and-productivity-enhancement",
     "optimize-profitably-logistics-consulting": "efficiency-and-productivity-enhancement",
     "chemical-industry-enhancing-safety": "oil-and-gas-supply-chain-management",
+    # 2026-12-19: the safety approach is now a section of the Road and transport safety service page
+    "road-transport-safety-approach": "safety-supply-chain-management#approach",
 }
 
 # ---------------------------------------------------------------- FAQ

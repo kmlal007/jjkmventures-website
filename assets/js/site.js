@@ -190,16 +190,16 @@
           if (!r.ok) throw new Error();
           form.reset(); status.hidden = false; status.textContent = "Thank you. Your enquiry has been sent.";
         }).catch(function () {
-          status.hidden = false; status.textContent = "Your enquiry could not be sent. Please email jjkmventures@gmail.com or call +91 97487 32676.";
+          status.hidden = false; status.textContent = "Your enquiry could not be sent. Please email angshuman@jjkmventures.com or call +91 97487 32676.";
         }).finally(function () { btn.disabled = false; btn.textContent = "Send enquiry"; });
         return;
       }
       var body = ["Name: " + f.get("name"), "Email: " + f.get("email"), "Phone: " + f.get("phone"), "Company: " + (f.get("company") || "-"),
         "Service: " + (f.get("service") || "Not sure yet"), "Industry: " + f.get("industry"), "", f.get("message")].join("\n");
       var subject = "Enquiry: " + (f.get("service") || f.get("industry"));
-      window.location.href = "mailto:jjkmventures@gmail.com?cc=angshuman@jjkmventures.com&subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      window.location.href = "mailto:angshuman@jjkmventures.com?cc=chatterjee@jjkmventures.com&subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       status.hidden = false;
-      status.textContent = "Your email app should open with the enquiry filled in. If it doesn't, email jjkmventures@gmail.com or call +91 97487 32676.";
+      status.textContent = "Your email app should open with the enquiry filled in. If it doesn't, email angshuman@jjkmventures.com or call +91 97487 32676.";
     });
   }
 
